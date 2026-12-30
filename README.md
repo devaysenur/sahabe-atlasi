@@ -45,6 +45,14 @@ Yeni sürüm çıkınca eskisini silmeden yeni APK'yı üzerine kur.
 - iPhone, uzun süre açılmayan uygulamanın kayıtlı kopyasını silebilir. O zaman internet açıkken bir kez açmak yeterlidir.
 - Denemek için telefonu uçak moduna alıp uygulamayı aç.
 
+## 2.2 sürümünde neler yeni?
+
+- **Okuma listeleri:** Aşere-i mübeşşere, Müminlerin anneleri ve Hanım sahâbîler. Her üç kişide bir, yalnızca okunan kişilerden 3 soruluk mini quiz açılır. Liste bitince 10 soruluk final gelir.
+- **Aralarındaki bağ ne?** Seçilen iki kişinin akrabalık yolunu gösterir ve haritada çizer.
+- **Yazı boyutu:** Diğer sayfasından Normal, Büyük ya da Çok büyük seçilebilir.
+- **Kaynaklar:** Listelerdeki 31 kişinin sayfasında TDV İslâm Ansiklopedisi bağlantısı var. Quiz cevapları buradan kontrol edildi.
+- **Düzeltmeler:** Talha, Zübeyr, Ebû Ubeyde, Safiyye bint Abdülmuttalib, Ümmü Süleym ve Ümmü Umâre sayfalarındaki bazı bilgiler TDV'ye göre düzeltildi.
+
 ## 2.1 sürümünde neler yeni?
 
 - **Tikleri kaldırma:** İsimler sayfasındaki **Okuduklarım** bölümünden tikler seçilerek ya da toplu hâlde kaldırılabilir. Yanlışlıkla kaldırılırsa “Geri al” düğmesi çıkar.
