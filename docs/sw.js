@@ -1,5 +1,5 @@
 // Uygulamayı internetsiz açar. Dosyaları değiştirince sürüm numarasını artır.
-const V='sahabe-v3',D=['./','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png','f/amiri-arabic-700-normal.woff2','f/figtree-latin-400-normal.woff2','f/figtree-latin-600-normal.woff2','f/figtree-latin-700-normal.woff2','f/figtree-latin-ext-400-normal.woff2','f/figtree-latin-ext-600-normal.woff2','f/figtree-latin-ext-700-normal.woff2','f/gentium-book-plus-latin-700-normal.woff2','f/gentium-book-plus-latin-ext-700-normal.woff2'];
+const V='sahabe-v4',D=['./','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png','f/amiri-arabic-700-normal.woff2','f/figtree-latin-400-normal.woff2','f/figtree-latin-600-normal.woff2','f/figtree-latin-700-normal.woff2','f/figtree-latin-ext-400-normal.woff2','f/figtree-latin-ext-600-normal.woff2','f/figtree-latin-ext-700-normal.woff2','f/gentium-book-plus-latin-700-normal.woff2','f/gentium-book-plus-latin-ext-700-normal.woff2'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(D)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sahabe-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
