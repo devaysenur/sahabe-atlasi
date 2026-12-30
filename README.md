@@ -1,18 +1,24 @@
 # Sahabe Atlası
 
-Peygamberimizi (s.a.v.) merkeze alan, sahabe ve tâbiîn neslinden 161 kişinin akrabalıklarını ve kısa hayat hikâyelerini gösteren Android uygulaması.
+Peygamberimizi (s.a.v.) merkeze alan, sahabe ve tâbiîn neslinden 161 kişinin akrabalıklarını ve kısa hayat hikâyelerini gösteren uygulama. Android, iPhone ve bilgisayarda çalışır.
 
 **Hazırlayan:** Ayşenur Kalkan
 
 ![Uygulamadan ekran görüntüleri](ekran.png)
 
-## İndir ve kur
+## iPhone ve bilgisayar
+
+**[Uygulamayı aç](https://devaysenur.github.io/sahabe-atlasi/)**
+
+iPhone'da uygulama gibi kullanmak için sayfayı Safari'de aç, **Paylaş** düğmesine, sonra **Ana Ekrana Ekle**'ye dokun. İlk açılıştan sonra internetsiz de çalışır.
+
+## Android
 
 1. [Son sürüm sayfasını](../../releases/latest) aç.
 2. **Assets** altındaki `Sahabe-Atlasi.apk` dosyasına dokun.
 3. İnen dosyayı aç. Telefon izin isterse “bu kaynaktan yüklemeye izin ver” seçeneğini aç.
 
-Android 7 veya üstü gerekir. iPhone'da çalışmaz. Uygulama Google Play'den gelmediği için telefon uyarı gösterebilir.
+Android 7 veya üstü gerekir. Uygulama Google Play'den gelmediği için telefon uyarı gösterebilir. Kurmak istemezsen yukarıdaki bağlantı Android'de de çalışır.
 
 ## Neler var?
 
@@ -20,7 +26,7 @@ Android 7 veya üstü gerekir. iPhone'da çalışmaz. Uygulama Google Play'den g
 - Her kişi için hayatı, çocukları, vefatı ve akrabaları
 - Zor kelimelerin kısa açıklamaları
 - Hanefî fıkhının hoca zinciri
-- İnternetsiz çalışır, hiçbir bilgi toplamaz
+- İnternetsiz çalışır, kullanıcıdan bilgi istemez
 
 ## Bilgilerin doğruluğu
 
@@ -35,7 +41,7 @@ sudo apt install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
 bash build.sh
 ```
 
-İçerik ve ekranlar `assets/index.html` dosyasındadır. `build.sh` ilk çalıştığında yeni bir imza anahtarı üretir. Bu anahtarla derlenen APK, yayımlanan sürümün üzerine güncelleme olarak kurulmaz.
+Android uygulamasının içeriği `assets/index.html`, web ve iPhone sürümünün içeriği `docs/index.html` dosyasındadır. `build.sh` ilk çalıştığında yeni bir imza anahtarı üretir. Bu anahtarla derlenen APK, yayımlanan sürümün üzerine güncelleme olarak kurulmaz.
 
 ## Yazı tipleri
 
