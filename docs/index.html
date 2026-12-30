@@ -25,7 +25,7 @@ main{flex:1;position:relative;overflow:hidden}
 .v{position:absolute;top:0;left:0;right:0;bottom:0;overflow:auto;background:var(--bg)}.v[hidden]{display:none}
 .p{padding:22px 18px 36px;max-width:760px;margin:auto}
 nav{display:flex;background:var(--stage);color:#d5eeec}
-nav button{flex:1;border:0;background:none;padding:8px 2px 10px;font-size:13px;min-height:58px}
+nav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:13px;min-height:58px}
 nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav [aria-current]{color:#fff;background:#07444c;font-weight:700}
 #v-map{background:var(--stage);overflow:hidden;display:flex;flex-direction:column}#v-map[hidden]{display:none}
@@ -63,6 +63,19 @@ nav [aria-current]{color:#fff;background:#07444c;font-weight:700}
 .chain{margin:18px 0 8px}.chain button{display:block;width:100%;border:0;border-left:5px solid #18a0a6;background:none;text-align:left;padding:10px 14px}.chain button:last-child{border-color:#c8351f}
 .chain b{display:block;font:700 20px/1.2 Gentium,serif}.chain small{color:var(--soft)}
 .rules h3{font-size:21px;color:var(--blue);margin-top:26px}.p>h1{font-size:30px}
+.tk{display:none}.ok .tk{display:block}
+.top .cnt{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px}.track{flex:1;height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}.track i{display:block;height:100%;background:#4fd07a}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.chips button{flex:none;min-height:40px;border:1px solid #ffffff66;border-radius:8px;background:none;color:#fff;padding:0 12px;font-size:15px}.chips [aria-pressed=true]{background:#fff;color:#0a5660;font-weight:700}
+.it{position:relative;padding-right:52px}.it.rd::after{content:"";position:absolute;right:20px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#1b8a43 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.3 3.3L16 8' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E")}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.acts button{border:1px solid var(--line);border-radius:8px;background:none;min-height:46px;padding:0 14px;font-weight:600}
+.acts #rd[aria-pressed=true]{background:#1b8a43;border-color:#1b8a43;color:#fff}.acts #fv[aria-pressed=true]{background:var(--tint);color:var(--red)}
+.ev{border-top:1px solid var(--line);padding:14px 0}.ev time{display:block;font-size:14.5px;color:var(--soft)}.ev h3{margin:2px 0 4px!important;font-size:19px!important}.ev h3 button,.who button{border:0;background:none;padding:6px 0;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:#18a0a6;text-underline-offset:4px}.ev p{margin:0}
+.who{border-top:1px solid var(--line);padding:10px 0}.who button{font:700 19px/1.3 Gentium,serif}.who p{margin:0}
+.oy{display:grid;grid-template-columns:76px 1fr;width:100%;text-align:left;border:0;background:none;padding:0 18px;min-height:64px}.oy b{font:700 17px/1.2 Gentium,serif;color:var(--blue);padding-top:15px}.oy span{border-left:3px solid #18a0a6;padding:12px 0 12px 16px;font-weight:600;line-height:1.3}.oy small{display:block;font-weight:400;font-size:14.5px;color:var(--soft);margin-top:2px}
+.hd{padding:20px 18px 12px;background:var(--stage);color:#fff}.hd h1{font-size:28px}.hd p{margin:.3em 0 0}
+.q{font:700 24px/1.35 Gentium,serif;margin:14px 0 20px}.opt{display:block;width:100%;min-height:56px;border:2px solid var(--line);border-radius:8px;background:none;text-align:left;padding:10px 16px;margin:0 0 10px;font-weight:600}.opt.d{background:#1b8a43;border-color:#1b8a43;color:#fff}.opt.y{background:#c8351f;border-color:#c8351f;color:#fff}
+.mn button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;min-height:60px;font-weight:600;font-size:18px;padding:8px 0}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#1b8a43;color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;white-space:nowrap;z-index:9}#toast[hidden]{display:none}
 html{background:var(--stage)}body{height:100vh;height:100dvh;background:var(--stage);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-text-size-adjust:100%}
 nav{padding-bottom:env(safe-area-inset-bottom)}
 #kur{display:flex;align-items:center;gap:10px;background:#ffe3dc;color:#0c2f36;padding:8px 8px 8px 16px;font-size:15px;line-height:1.35}#kur[hidden]{display:none}#kur p{margin:0;flex:1}#kur button{border:0;background:none;min-width:44px;min-height:44px;font-size:22px}
@@ -72,23 +85,28 @@ nav{padding-bottom:env(safe-area-inset-bottom)}
 <section class="v" id="v-map"><div id="stage"><svg id="svg" role="group" aria-label="Sahabe akrabalık haritası"><g id="world"></g></svg>
 <div class="zoom"><button id="zi" aria-label="Yakınlaş">+</button><button id="zo" aria-label="Uzaklaş">−</button><button id="all">Tümü</button></div></div>
 <div class="ties" id="ties"></div><div id="sheet" aria-live="polite"></div></section>
-<section class="v" id="v-list" hidden><div class="top"><input id="q" type="search" autocomplete="off" placeholder="İsim ara" aria-label="İsim ara"></div><div id="list"></div></section>
-<section class="v" id="v-han" hidden><div class="p"><h1>Hanefî fıkhı bu haritaya nereden bağlanır?</h1><p>Ebû Hanîfe'nin ilmi, Kûfe'de hocadan talebeye aktarılarak Abdullah b. Mes'ûd'a, ondan da Resûlullah'a (s.a.v.) uzanır.</p><div class="chain" id="chain"></div><div class="rules">
+<section class="v" id="v-list" hidden><div class="top"><input id="q" type="search" autocomplete="off" placeholder="İsim ara" aria-label="İsim ara"><div class="cnt"><span id="cnt"></span><div class="track"><i id="bar"></i></div></div><div class="chips" id="flt"><button data-f="a" aria-pressed="true">Tümü</button><button data-f="n" aria-pressed="false">Okumadıklarım</button><button data-f="r" aria-pressed="false">Okuduklarım</button><button data-f="f" aria-pressed="false">Favorilerim</button></div></div><div id="list"></div></section>
+<section class="v" id="v-olay" hidden><div class="hd"><h1>Siyer olayları</h1><p>610'dan 742'ye, sırasıyla. Bir olaya dokun, kimlerin ne yaşadığını gör.</p></div><div id="olist" style="padding:8px 0 30px"></div></section>
+<section class="v" id="v-quiz" hidden><div class="p" id="quiz"></div></section>
+<section class="v" id="v-more" hidden><div class="p"><h1>Diğer</h1><p id="stat"></p><div class="mn"><button data-sub="han">Hanefîlik</button><button data-sub="src">Bu uygulama hakkında</button><button id="reset">Okuma işaretlerini sil</button></div></div></section>
+<section class="v" id="v-han" hidden><div class="bar"><button data-up>‹ Geri</button></div><div class="p"><h1>Hanefî fıkhı bu haritaya nereden bağlanır?</h1><p>Ebû Hanîfe'nin ilmi, Kûfe'de hocadan talebeye aktarılarak Abdullah b. Mes'ûd'a, ondan da Resûlullah'a (s.a.v.) uzanır.</p><div class="chain" id="chain"></div><div class="rules">
 <div><h3>Halkalar üstünlük sırası değildir</h3><p>Harita yalnızca aile yakınlığını gösterir. Hanefîlerin de içinde olduğu Ehl-i sünnet anlayışına göre sahâbîlerin en üstünleri sırayla Hz. Ebû Bekir, Hz. Ömer, Hz. Osman ve Hz. Ali'dir.</p></div>
 <div><h3>Evlatlık öz çocuk sayılmaz</h3><p>Bir çocuğa bakıp büyütmek sevaptır ama onu öz çocuk yapmaz (Ahzâb sûresi 4, 5 ve 37. âyetler). Bu yüzden “Muhammed'in oğlu Zeyd” denilen Hz. Zeyd yeniden öz babasının adıyla “Hârise'nin oğlu Zeyd” diye anıldı. Evlatlık mirasçı olmaz. Yalnızca evlatlık olmak, evlenmeye de engel sayılmaz.</p></div>
 <div><h3>Aynı kadından süt emenler kardeş sayılır</h3><p>Süt kardeşler birbiriyle evlenemez. Hanefî mezhebine göre bebeğin bir kez emmesi bile yeterlidir. Bunun için bebeğin yaşı Ebû Hanîfe'ye göre ilk otuz ay, öğrencileri Ebû Yûsuf ve İmam Muhammed'e göre ilk iki yıl içinde olmalıdır.</p></div>
 <div><h3>Kim sahâbî sayılır?</h3><p>Hadis âlimlerine göre Peygamberimizi Müslüman olarak kısa süre görmek yeter. Bazı fıkıh âlimleri ise onunla uzun süre birlikte olmayı şart koşar. Birçok Hanefî âlim kısa görüşmeyi de yeterli bulmuştur. Bu atlas da öyle kabul eder.</p></div>
 <div><h3>Ebû Hanîfe tâbiînden mi?</h3><p>Tâbiîn, sahâbîleri gören kuşaktır. Ebû Hanîfe'nin sahâbî Enes b. Mâlik'i gördüğü aktarılır; bunu yeterli bulanlar onu tâbiînden sayar. Birçok tarihçi ise bir sonraki kuşağa yazar. Bu atlas, Hanefîler arasında yaygın olan ilk görüşe uyar.</p></div>
 <div><h3>Sahâbîler arasındaki savaşlar</h3><p>Cemel ve Sıffîn savaşlarında sahâbîler karşı karşıya geldi. Ehl-i sünnet âlimleri Hz. Ali'yi haklı görür. Diğerlerinin iyi niyetle karar verip yanıldığını söyler ve hiçbiri hakkında kötü konuşmaz.</p></div></div></section>
-<section class="v" id="v-src" hidden><div class="p"><h1>Bu uygulama hakkında</h1><p class="lead">Hazırlayan: Ayşenur Kalkan</p><p>Merkezde Peygamberimiz (s.a.v.) vardır. Halkalar akrabalık yakınlığına göre dışa açılır. İlk açılıştan sonra internetsiz de çalışır. Senden hiçbir bilgi istemez.</p><p><b>iPhone'a kurmak için:</b> Sayfayı Safari'de aç, Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.</p><p>Sahabenin sayısı on binlerle ifade edilir. Bu atlas, siyerde en çok geçen isimlerden bir seçkidir. Çocuk sayıları ve vefat yılları kaynaklara göre değişebilir; önemli farklar kartlarda yazılıdır.</p><p>Aile bağlarının başlıca dayanağı TDV İslâm Ansiklopedisi'dir: <a href="https://islamansiklopedisi.org.tr/ummehatul-muminin">Ümmehâtü'l-mü'minîn</a>, <a href="https://islamansiklopedisi.org.tr/ali-evladi">Ali evlâdı</a>, <a href="https://islamansiklopedisi.org.tr/osman">Osman</a>, <a href="https://islamansiklopedisi.org.tr/ebu-bekir">Ebû Bekir</a>, <a href="https://islamansiklopedisi.org.tr/zeyd-b-harise">Zeyd b. Hârise</a>, <a href="https://islamansiklopedisi.org.tr/ummul-fazl">Ümmü'l-Fazl</a>, <a href="https://islamansiklopedisi.org.tr/zubeyr-b-avvam">Zübeyr b. Avvâm</a>, <a href="https://islamansiklopedisi.org.tr/talha-b-ubeydullah">Talha</a>, <a href="https://islamansiklopedisi.org.tr/sad-b-ebu-vakkas">Sa'd b. Ebû Vakkās</a>, <a href="https://islamansiklopedisi.org.tr/hammad-b-ebu-suleyman">Hammâd</a>. Ayrıca <a href="https://dergipark.org.tr/en/download/article-file/2694802">Hz. Peygamber'in üvey çocukları</a> ve <a href="https://dergipark.org.tr/en/download/article-file/3786087">Hanefî usulünde sahâbe tanımı</a> makaleleri.</p><p>Hayat hikâyeleri özet anlatımlardır. Bir kısmı TDV İslâm Ansiklopedisi maddeleriyle karşılaştırıldı, çoğu yaygın siyer ve tabakat bilgisinden derlendi ve tek tek doğrulanmadı. “Rivayet edilir” veya “anlatılır” yazan yerler kesin bilgi değildir. Derste kullanmadan veya yayımlamadan önce asıl kaynağa bakın ve bir hocaya danışın.</p><p>Yazı tipleri: Figtree, Gentium Book Plus ve Amiri (SIL Open Font License).</p></div></section>
+<section class="v" id="v-src" hidden><div class="bar"><button data-up>‹ Geri</button></div><div class="p"><h1>Bu uygulama hakkında</h1><p class="lead">Hazırlayan: Ayşenur Kalkan</p><p>Merkezde Peygamberimiz (s.a.v.) vardır. Halkalar akrabalık yakınlığına göre dışa açılır. İlk açılıştan sonra internetsiz de çalışır. Senden hiçbir bilgi istemez.</p><p><b>iPhone'a kurmak için:</b> Sayfayı Safari'de aç, Paylaş düğmesine, sonra “Ana Ekrana Ekle”ye dokun.</p><p>Bir kişinin sayfasında olayların sonuna gelince üstüne yeşil tik konur. Tikler ve favoriler yalnızca bu cihazda saklanır. Uygulamayı silersen onlar da silinir.</p><p>Sahabenin sayısı on binlerle ifade edilir. Bu atlas, siyerde en çok geçen isimlerden bir seçkidir. Çocuk sayıları ve vefat yılları kaynaklara göre değişebilir; önemli farklar kartlarda yazılıdır.</p><p>Aile bağlarının başlıca dayanağı TDV İslâm Ansiklopedisi'dir: <a href="https://islamansiklopedisi.org.tr/ummehatul-muminin">Ümmehâtü'l-mü'minîn</a>, <a href="https://islamansiklopedisi.org.tr/ali-evladi">Ali evlâdı</a>, <a href="https://islamansiklopedisi.org.tr/osman">Osman</a>, <a href="https://islamansiklopedisi.org.tr/ebu-bekir">Ebû Bekir</a>, <a href="https://islamansiklopedisi.org.tr/zeyd-b-harise">Zeyd b. Hârise</a>, <a href="https://islamansiklopedisi.org.tr/ummul-fazl">Ümmü'l-Fazl</a>, <a href="https://islamansiklopedisi.org.tr/zubeyr-b-avvam">Zübeyr b. Avvâm</a>, <a href="https://islamansiklopedisi.org.tr/talha-b-ubeydullah">Talha</a>, <a href="https://islamansiklopedisi.org.tr/sad-b-ebu-vakkas">Sa'd b. Ebû Vakkās</a>, <a href="https://islamansiklopedisi.org.tr/hammad-b-ebu-suleyman">Hammâd</a>. Ayrıca <a href="https://dergipark.org.tr/en/download/article-file/2694802">Hz. Peygamber'in üvey çocukları</a> ve <a href="https://dergipark.org.tr/en/download/article-file/3786087">Hanefî usulünde sahâbe tanımı</a> makaleleri.</p><p>Hayat hikâyeleri ve siyer olayları özet anlatımlardır. Konuşmalar anlamca aktarılmıştır. Bir kısmı TDV İslâm Ansiklopedisi maddeleriyle karşılaştırıldı, çoğu yaygın siyer ve tabakat bilgisinden derlendi ve tek tek doğrulanmadı. “Rivayet edilir” veya “anlatılır” yazan yerler kesin bilgi değildir. Derste kullanmadan veya yayımlamadan önce asıl kaynağa bakın ve bir hocaya danışın.</p><p>Yazı tipleri: Figtree, Gentium Book Plus ve Amiri (SIL Open Font License).</p></div></section>
 <section class="v" id="v-one" hidden><div class="bar"><button id="back">‹ Geri</button><button id="show">Haritada göster</button></div><div class="p" id="body"></div></section>
+<div id="toast" role="status" hidden></div>
 </main>
 <div id="kur" hidden><p>Uygulama gibi kullanmak için Safari'de <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye dokun.</p><button id="kurx" aria-label="Kapat">×</button></div>
 <nav id="nav">
 <button data-v="map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/></svg>Harita</button>
 <button data-v="list"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>İsimler</button>
-<button data-v="han"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zv14"/></svg>Hanefîlik</button>
-<button data-v="src"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v.5"/></svg>Hakkında</button></nav>
+<button data-v="olay"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 6h12M6 12h9M6 18h12"/><circle cx="6" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/></svg>Olaylar</button>
+<button data-v="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2.9-1.2 2M12 17v.5"/></svg>Yarışma</button>
+<button data-v="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Diğer</button></nav>
 <script id="data" type="text/plain">
 #0
 p|Hz. Muhammed (s.a.v.)|e|abdullahAM|amine||Allah'ın elçisi, atlasın merkezi|7 çocuğu oldu.|Hz. Hatice'den Kāsım, Zeyneb, Rukıyye, Ümmü Külsûm, Fâtıma, Abdullah. Hz. Mâriye'den İbrâhim.|Âlemlere rahmet olarak gönderilen son peygamber. Soyu Hz. Fâtıma yoluyla devam etti.|632 (hicrî 11)
@@ -262,6 +280,720 @@ ebuhanife|İmâm-ı Âzam Ebû Hanîfe|e|~Sâbit|||1 çocuğu var.|Adı: Hammâd
 uveys|Veysel Karânî (Üveys)|e|~Âmir|||Çocukları hakkında bilgi yok.||Annesine baktığı için Peygamberimizi göremedi. Peygamberimiz onu, kendisinden sonraki kuşağın en hayırlısı diye övdü.|657 (hicrî 37)
 necasi|Necâşî Ashame|e|~|||Kaç çocuğu olduğu net değil.||Habeş kralı. Ülkesine sığınan Müslümanları korudu. Vefat edince Peygamberimiz Medine'de cenaze namazını kıldırdı.|630 (hicrî 9)
 </script>
+<script id="olay" type="text/plain">
+hira|610|İlk vahiy|Peygamberimiz kırk yaşına yaklaşırken Mekke yakınındaki Hira mağarasına çekilip düşünmeye başladı. Bir ramazan gecesi Cebrâil geldi ve “Oku” dedi. Alak sûresinin ilk beş âyeti indi. Peygamberimiz titreyerek evine döndü, “Beni örtün” dedi. Hz. Hatice onu teselli etti ve akrabası Varaka'ya götürdü. Varaka gelenin bütün peygamberlere gelen melek olduğunu söyledi. Bir aradan sonra vahiy yeniden başladı ve İslâm'a davet emredildi.
+davet|610-615|İlk Müslümanlar ve Dârülerkam|İlk yıllarda davet gizliydi. Önce ev halkı ve yakın dostlar iman etti. Müslümanlar, Safâ tepesi yakınındaki genç sahâbî Erkam'ın evinde (Dârülerkam) toplanıp Kur'an öğrendi. Yaklaşık üç yıl sonra “En yakın akrabanı uyar” emri geldi. Peygamberimiz Safâ'ya çıkıp Mekkelileri açıkça İslâm'a çağırdı. Amcası Ebû Leheb ona hakaret edince Tebbet sûresi indi.
+iskence|613-616|İşkence yılları|Davet açıklanınca Mekke'nin ileri gelenleri Müslümanlara baskı yapmaya başladı. Koruyacak kabilesi olmayanlar kızgın kuma yatırıldı, dövüldü, aç bırakıldı. Köleler en ağır işkenceyi gördü. Güçlü ailelerden gelenler de kendi yakınları tarafından hapsedildi. Yâsir ile Sümeyye bu dönemde hayatını kaybetti. Hz. Ebû Bekir birçok köleyi satın alıp özgürlüğüne kavuşturdu.
+habes|615-616|Habeşistan'a hicret|Baskılar artınca Peygamberimiz, adil bir kralın yönettiği Habeşistan'a gitmelerine izin verdi. 615'te on beş kişilik küçük bir grup, yaklaşık bir yıl sonra yüze yakın kişi yola çıktı. Mekkeliler onları geri almak için hediyelerle elçi gönderdi. Kral Necâşî iki tarafı da dinledi, okunan Kur'an'dan etkilendi ve Müslümanları teslim etmedi. Bir kısmı erken döndü, bir kısmı ise 628'e kadar orada kaldı.
+boykot|616-619|Boykot yılları|Mekkeliler Peygamberimizi koruyan Hâşimoğulları'yla alışverişi, evlenmeyi ve görüşmeyi yasakladı. Anlaşmayı Kâbe'nin duvarına astılar. Aile, Ebû Tâlib'in mahallesinde yaklaşık üç yıl açlık içinde yaşadı; çocukların ağlaması dışarıdan duyuluyordu. Sonunda vicdan sahibi birkaç Mekkeli boykotu bozdu. Yazılı kâğıdın büyük kısmını kurtların yediği anlatılır.
+huzun|620|Hüzün yılı ve Tâif|Boykottan kısa süre sonra Ebû Tâlib, ardından Hz. Hatice vefat etti. Peygamberimiz hem koruyucusunu hem hayat arkadaşını kaybetti; bu yıla “hüzün yılı” denildi. Destek aramak için Tâif'e gitti ama taşlandı, ayakları kan içinde kaldı. Yine de onlara beddua etmedi, soylarından inananlar çıkmasını diledi.
+isra|621|İsrâ ve Mi'rac|Peygamberimiz bir gece Mekke'den Kudüs'teki Mescid-i Aksâ'ya götürüldü (İsrâ), oradan göklere yükseltildi (Mi'rac). Beş vakit namaz bu gecede farz kılındı. Ertesi gün anlatınca Mekkeliler alay etti, bazıları şaşırdı. Hz. Ebû Bekir ise “O söylüyorsa doğrudur” dedi.
+akabe|621-622|Akabe buluşmaları|Medineli bir grup hac mevsiminde Mina yakınındaki Akabe'de Müslüman oldu. 621'de on iki kişi gelip Peygamberimize söz verdi (Birinci Akabe). 622'de ikisi kadın yetmiş beş kişi gece gizlice buluştu, onu kendi aileleri gibi koruyacaklarına söz verip Medine'ye davet etti (İkinci Akabe). İçlerinden on iki temsilci seçildi. Bu anlaşma hicretin yolunu açtı.
+hicret|622|Medine'ye hicret|Müslümanlar gruplar hâlinde Medine'ye göçtü. Mekkeliler Peygamberimizi öldürmeye karar verince o gece Hz. Ebû Bekir ile yola çıktı. Üç gece Sevr mağarasında saklandılar. Peşlerindekiler mağaranın ağzına kadar geldi ama onları göremedi. Sonra Kubâ'ya vardılar, ilk mescidi yaptılar. Medine'de sevinçle karşılandılar. Hicrî takvim bu olayın yılıyla başlar.
+kardeslik|622-623|Mescid-i Nebevî ve kardeşlik|Medine'de önce mescid yapıldı; Peygamberimiz de kerpiç taşıdı. Mescidin yanındaki gölgelikte (Suffe) yoksul öğrenciler kaldı. Malını Mekke'de bırakan muhacirlerle Medineli ensar ikişer ikişer kardeş ilan edildi. Ensar evini ve ekmeğini paylaştı. Ezan da bu dönemde başladı, Medine'de birlikte yaşamanın kuralları yazıya geçirildi.
+bedir|624|Bedir Savaşı|Hicretin ikinci yılında, 17 Ramazan'da (13 Mart 624) yapıldı. Yaklaşık 305 Müslüman, Ebû Cehil'in yönettiği bin kişilik Mekke ordusuyla Bedir kuyuları yakınında karşılaştı. Savaş teke tek dövüşlerle başladı. Müslümanlar kazandı; 14 şehit verdiler. Mekkelilerden 70 kişi öldü, 70 kişi esir düştü. Okuma yazma bilen esirler, on Müslümana öğretme karşılığında serbest bırakıldı.
+uhud|625|Uhud Savaşı|Mekkeliler Bedir'in öcünü almak için üç bin kişiyle geldi. Münafıklar ayrılınca Müslümanlar yedi yüz kişi kaldı. Peygamberimiz elli okçuyu bir tepeye yerleştirip yerlerinden ayrılmamalarını istedi. Okçuların çoğu zafer kazanıldı sanıp ayrılınca Hâlid b. Velîd arkadan saldırdı. Yetmiş kadar Müslüman şehit oldu. Peygamberimizin yüzü yaralandı, dişi kırıldı. Bu savaş, söz dinlemenin önemini gösteren büyük bir ders oldu.
+ifk|627|Benî Mustalik seferi ve İfk olayı|Peygamberimiz saldırıya hazırlanan Benî Mustalik kabilesinin üzerine yürüdü. Dönüşte Hz. Âişe kaybolan gerdanlığını ararken kafileden geri kaldı, bir sahâbî onu bulup getirdi. Münafıklar bunu iftiraya çevirdi. Yaklaşık bir ay süren acının ardından Nûr sûresinin âyetleri indi ve Hz. Âişe'nin suçsuzluğunu bildirdi. İftira atanlar cezalandırıldı.
+hendek|627|Hendek Savaşı|Mekkeliler ve müttefikleri yaklaşık on bin kişiyle Medine'yi kuşattı. Şehrin açık tarafına, Arapların bilmediği bir savunma yöntemiyle hendek kazıldı. Peygamberimiz de açlıktan karnına taş bağlayıp çalıştı. Haftalarca süren kuşatma soğuk, fırtına ve müttefikler arasına giren güvensizlikle dağıldı. Bundan sonra Mekkeliler bir daha Medine'ye saldıramadı.
+hudeybiye|628|Hudeybiye Antlaşması|Peygamberimiz bir rüyası üzerine yaklaşık 1400 kişiyle umre için yola çıktı. Mekkeliler izin vermedi. Elçi giden Hz. Osman'ın öldürüldüğü sanılınca sahâbîler bir ağacın altında Peygamberimize ölümüne söz verdi (Rıdvân biatı). Sonra on yıllık barış yapıldı ve umre ertesi yıla kaldı. Şartlar ağır göründüğü için sahâbîler çok üzüldü. Ama barış İslâm'ın hızla yayılmasını sağladı.
+hayber|628|Hayber'in fethi|Medine'nin kuzeyindeki Hayber, güçlü kaleleri olan bir yahudi yerleşimiydi ve Müslümanlara karşı ittifakların merkezi olmuştu. Kaleler birer birer alındı. Peygamberimiz sancağı “Allah'ı ve Resûlü'nü seven birine vereceğim” deyip Hz. Ali'ye verdi. Halk, ürünün yarısını vermek şartıyla topraklarında kaldı. Habeşistan'daki son muhacirler de bu günlerde döndü.
+umre|629|Kazâ umresi|Hudeybiye'den bir yıl sonra Müslümanlar yedi yıllık ayrılığın ardından Kâbe'ye gitti ve üç gün kaldı. Mekkeliler tepelere çekilip onları izledi. Peygamberimiz Hz. Meymûne ile bu yolculukta evlendi. Dönüşte Hz. Hamza'nın kızı Ümâme de Medine'ye getirildi.
+mute|629|Mûte Savaşı|Peygamberimizin elçisi Hâris b. Umeyr öldürülünce üç bin kişilik ordu, bugünkü Ürdün'e gönderildi. Karşılarında Bizans ve müttefiklerinden çok kalabalık bir ordu vardı; kaynaklar yüz bin ya da iki yüz bin der. Üç kumandan art arda şehit oldu. Sancağı alan Hâlid b. Velîd birliklerin yerini değiştirip yardım gelmiş gibi gösterdi ve orduyu geri çekti. On beş kadar şehit verildi.
+fetih|630|Mekke'nin fethi|Mekkeliler antlaşmayı bozunca Peygamberimiz on bin kişiyle gizlice yola çıktı. Şehre dört koldan girildi ve neredeyse hiç kan dökülmedi. Peygamberimiz Kâbe'deki putları kırdı. Yıllarca kendisine düşmanlık edenlere “Bugün size kınama yok, gidin, serbestsiniz” dedi. Mekkelilerin çoğu o gün Müslüman oldu.
+huneyn|630|Huneyn ve Tâif|Fetihten sonra Hevâzin kabilesi saldırıya hazırlandı. On iki bin kişilik ordu Huneyn vadisinde pusuya düştü, çoğu dağıldı. Peygamberimizin yanında çok az kişi kaldı. Hz. Abbas'ın gür sesiyle ordu toplandı ve kazandı. Kaçanların sığındığı Tâif kuşatıldı ama alınamadı. Hevâzinliler Müslüman olunca esirleri geri verildi.
+tebuk|630|Tebük Seferi|Bizans'ın saldıracağı haberi gelince Peygamberimiz sıcak ve kıtlık günlerinde otuz bin kişilik ordu topladı. Medine'ye 700 kilometre uzaktaki Tebük'e gidildi. Sahâbîler servetlerini bağışladı, bineği olmayanlar gidemediği için ağladı. Bizans ordusu gelmedi, savaş olmadı. Bu, Peygamberimizin katıldığı son seferdir.
+veda|632|Vedâ haccı|Peygamberimiz yüz bini aşkın Müslümanla hac yaptı. Arafat'ta can, mal ve onurun dokunulmaz olduğunu, faizin ve kan davasının kaldırıldığını, kadınların hakları bulunduğunu söyledi. Arabın Arap olmayana üstünlüğü olmadığını bildirdi. “Tebliğ ettim mi?” diye sordu, “Evet” cevabını alınca Allah'ı şahit tuttu. Bu onun tek haccıdır.
+vefat|632|Peygamberimizin vefatı|Vedâ haccından yaklaşık üç ay sonra hastalandı. Son günlerini Hz. Âişe'nin odasında geçirdi, namazı Hz. Ebû Bekir'in kıldırmasını istedi. Evindeki birkaç dinarı yoksullara dağıttı. Rebîülevvel ayında bir pazartesi günü vefat etti. Sahâbîler inanmakta zorlandı. Vefat ettiği yere defnedildi.
+halife|632|Hz. Ebû Bekir'in halife seçilmesi|Peygamberimiz vefat edince ensar, Benî Sâide gölgeliğinde kimin yöneteceğini konuşmaya başladı. Hz. Ebû Bekir, Hz. Ömer ve Ebû Ubeyde oraya gitti. Konuşmalardan sonra Hz. Ebû Bekir'e bağlılık sözü verildi. O da “Doğru yaparsam yardım edin, yanılırsam düzeltin” dedi. Ardından dinden dönenler ve zekât vermeyi reddedenlerle mücadele edildi.
+yemame|633|Yemâme Savaşı|Peygamber olduğunu söyleyen Müseylime büyük bir ordu topladı. Hâlid b. Velîd'in ordusu çok sert bir savaşta onu yendi. Müslümanlar önce geriledi, sonra düşmanı duvarlı bir bahçede kuşattı. Müseylime öldürüldü. Kur'an'ı ezbere bilen çok sayıda sahâbî şehit düştü. Bu kayıp, Kur'an'ın bir araya getirilmesine yol açtı.
+mushaf|633-650|Kur'an'ın kitap hâline getirilmesi|Yemâme'deki kayıplardan endişelenen Hz. Ömer, Kur'an'ın toplanmasını önerdi. Zeyd b. Sâbit yazılı parçaları ve ezberleri karşılaştırarak ilk mushafı hazırladı. Hz. Osman döneminde farklı okuyuşlar tartışma çıkarınca bir heyet bu nüshayı çoğalttı. Nüshalar büyük şehirlere gönderildi. Bugünkü Kur'an'lar aynı metindir.
+yermuk|636|Yermük Savaşı|Suriye'deki Müslüman ordusu, bugünkü Ürdün-Suriye sınırındaki Yermük vadisinde büyük Bizans ordusuyla karşılaştı. Orduda bin kadar sahâbî vardı, yüzü Bedir'de savaşmıştı. Kadınlar da savaştı ve geri çekilenleri döndürdü. 20 Ağustos 636'da Bizans ağır yenildi. Suriye'nin kapıları açıldı.
+kadisiye|636|Kādisiye Savaşı ve Irak'ın fethi|Sa'd b. Ebû Vakkās'ın yönettiği ordu, Irak'ta Sâsânî İran ordusuyla günlerce savaştı. İran'ın filleri Müslüman atlarını ürküttü. Sonunda İranlı kumandan Rüstem öldürüldü ve savaş kazanıldı. Başkent Medâin alındı. Ardından Kûfe ve Basra şehirleri kuruldu. Savaşın yılı için farklı tarihler de verilir.
+kudus|637-642|Kudüs ve Mısır'ın fethi|Kudüs halkı şehri bizzat halifeye teslim etmek istedi. Hz. Ömer sade bir kıyafetle geldi, halkın canına ve kiliselerine güvence verdi. 639'da Suriye'de Amvâs vebası çıktı, birçok sahâbî vefat etti. Aynı yıllarda Amr b. Âs Mısır'ı fethetti ve Fustat şehrini kurdu.
+kibris|649|Kıbrıs seferi|Hz. Osman döneminde Suriye valisi Muâviye ilk İslâm donanmasını kurdurdu. Donanma Kıbrıs'a gitti, ada vergi vermeyi kabul ederek barış yaptı. Peygamberimizin yıllar önce haber verdiği deniz seferi böylece gerçekleşti.
+osman|656|Hz. Osman'ın şehit edilmesi|Hz. Osman'ın son yıllarında bazı valilere itirazlar büyüdü. Mısır, Kûfe ve Basra'dan gelen gruplar evini haftalarca kuşattı, suyunu kesti. Halife kendisi için kan dökülmesini istemedi ve savunanları geri çevirdi. İsyancılar içeri girip onu Kur'an okurken şehit etti. Müslümanlar arasındaki ilk büyük ayrılık bu olayla başladı.
+cemel|656|Cemel olayı|Hz. Osman'ın katillerinin hemen cezalandırılmasını isteyen Hz. Âişe, Talha ve Zübeyr Basra'ya gitti. Halife Hz. Ali önce düzeni sağlamak istiyordu. Taraflar barışa yaklaşmışken savaş çıktı. Hz. Âişe'nin devesinin çevresinde yoğunlaştığı için “deve” anlamında Cemel denildi. Hz. Ali kazandı, Hz. Âişe'yi saygıyla Medine'ye gönderdi. İki taraf da sonradan çok üzüldü.
+siffin|657|Sıffîn ve Hakem olayı|Suriye valisi Muâviye, Hz. Osman'ın katilleri teslim edilmeden Hz. Ali'ye bağlılık sözü vermedi. İki ordu Fırat kıyısındaki Sıffîn'de aylarca karşı karşıya kaldı. Çok sayıda Müslüman öldü. Suriyelilerin Kur'an yapraklarını mızraklara takmasıyla savaş durdu, hakemlere gidildi ama sonuç çıkmadı. Buna karşı çıkan bir grup ayrılıp Hâricîleri oluşturdu.
+birlik|661|Birlik yılı|Hz. Ali 661'de Kûfe'de bir Hâricî tarafından şehit edildi. Halife seçilen Hz. Hasan, Müslümanların birbirini öldürmesini istemedi. Yaklaşık altı ay sonra şartlar koyup yönetimi Muâviye'ye bıraktı. Yıllar süren iç savaş bitti. Bu yüzden 661'e “birlik yılı” denildi. Dört halife dönemi kapandı, Emevîler dönemi başladı.
+istanbul|669|İstanbul seferi|Muâviye döneminde Müslüman ordusu ilk kez İstanbul'u kuşattı. Orduda yaşlı sahâbîler de vardı. Şehir alınamadı. Ebû Eyyûb el-Ensârî kuşatma sırasında vefat etti ve surların yakınına gömüldü. Kabri, 1453'teki fetihten sonra Eyüp semtinin merkezi oldu.
+kerbela|680|Kerbelâ|Hz. Hüseyin, Yezîd'in halifeliğini kabul etmedi. Kûfelilerin çağrısıyla ailesiyle yola çıktı ama Kûfeliler sözlerinden döndü. Kerbelâ'da binlerce askerle çevrildi, suyla bağlantısı kesildi. 10 Muharrem günü yetmiş kadar yakınıyla şehit edildi. Kadınlar ve çocuklar Şam'a götürüldü. Bu olay bütün Müslümanların ortak acısıdır.
+harre|683-692|Harre olayı ve Mekke kuşatmaları|Medineliler Yezîd'e karşı çıkınca Suriye ordusu 683'te Harre'de onları yendi ve şehri yağmaladı. Ardından Mekke kuşatıldı, Kâbe zarar gördü. Abdullah b. Zübeyr yaklaşık dokuz yıl Mekke'de halifelik yaptı. 692'de Haccâc şehri yeniden kuşattı ve onu şehit etti.
+kufe|640-767|Kûfe'nin ilim halkası|Hz. Ömer, Abdullah b. Mes'ûd'u Kûfe'ye öğretmen gönderdi. O, Alkame, Esved ve Mesrûk gibi öğrenciler yetiştirdi. Onların bilgisi İbrâhim en-Nehaî'ye, ondan Hammâd'a, ondan da Ebû Hanîfe'ye geçti. Burada Kur'an ve hadisin yanında akıl yürütmeye de önem verildi. Hanefî mezhebi bu halkadan doğdu.
+yedi|680-725|Medine'nin yedi fakihi|Sahâbîlerden sonra Medine'de dinî sorulara cevap veren yedi büyük âlim öne çıktı. Çoğu sahâbî çocuğu ya da torunuydu. Bilgilerini Hz. Âişe, İbn Ömer, Zeyd b. Sâbit ve Ebû Hüreyre gibi sahâbîlerden aldılar. Vali Ömer b. Abdülazîz önemli işleri onlara danıştı. Yedinci ismin kim olduğu konusunda farklı listeler vardır.
+tefsir|660-732|Mekke ve Basra'nın ilim halkaları|Abdullah b. Abbas Mekke'de Kur'an'ı açıklayan büyük bir okul kurdu. Mücâhid, İkrime, Atâ ve Saîd b. Cübeyr onun en ünlü öğrencileri oldu. Çoğu özgürlüğüne kavuşmuş eski kölelerdi. Basra'da ise Hasan-ı Basrî ve İbn Sîrîn, Enes b. Mâlik gibi sahâbîlerden öğrendiklerini anlattı.
+hadis|718-742|Hadislerin toplanması|Sahâbîler birer birer vefat edince hadislerin kaybolmasından korkuldu. Halife Ömer b. Abdülazîz valilere mektup yazıp hadislerin yazılmasını istedi. İbn Şihâb ez-Zührî bu işin öncüsü oldu. Daha önce de Abdullah b. Amr gibi sahâbîler kendi defterlerini tutmuştu. Sonraki büyük hadis kitapları bu çalışmaların üzerine kuruldu.
+</script>
+<script id="rol" type="text/plain">
+@p
+hira|“Oku” emrini aldığında okuma bilmediğini söyledi. İlk vahyin ağırlığıyla evine dönüp Hz. Hatice'nin yanında sakinleşti.
+huzun|Tâif'te taşlandıktan sonra bir bağa sığındı ve “Ey merhametlilerin en merhametlisi, gücümün zayıflığını sana arz ediyorum” diye dua etti.
+hicret|Mağarada endişelenen Hz. Ebû Bekir'e “Üzülme, Allah bizimle beraberdir” dedi. Bu söz Tevbe sûresinde geçer.
+uhud|Yüzü kanlar içindeyken “Allah'ım, kavmimi bağışla, çünkü bilmiyorlar” diye dua ettiği aktarılır.
+hendek|Sahâbîlerle birlikte toprak taşıdı ve onlarla beyitler söyledi. Üzeri toz toprak içinde kaldı.
+fetih|Şehre devesinin üzerinde, başını tevazuyla öne eğerek girdi. Genel af ilan etti.
+veda|“Sözümü burada olanlar olmayanlara ulaştırsın” diyerek mesajını bütün insanlığa bıraktı.
+*Kâbe hakemliği|605|Kâbe onarılırken Hacerülesved'i kimin koyacağı kavgaya dönüştü. Taşı bir örtünün üzerine koydurdu, her kabileye bir ucundan tutturdu ve yerine kendi eliyle yerleştirdi.
+@kasim
+*Ebü'l-Kāsım künyesi||Bir gün çarşıda biri “Ey Ebü'l-Kāsım!” diye bağırdı. Peygamberimiz dönüp bakınca adam başkasını çağırdığını söyledi. Bunun üzerine kendi künyesinin karıştırılmamasını istedi.
+*Süt emme çağında vefat||Hz. Hatice'nin, sütünün hâlâ geldiğini söyleyerek onun için üzüldüğü aktarılır. Peygamberimiz emzirilmesinin cennette tamamlanacağını söyleyerek onu teselli etti.
+@zeyneb
+hicret|Ailesi Medine'ye göçerken eşi izin vermediği için Mekke'de kaldı. Babasından yaklaşık iki yıl ayrı yaşadı.
+bedir|Eşi Ebü'l-Âs'ı kurtarmak için annesinin düğününde taktığı gerdanlığı gönderdi. Sahâbîler hem esiri hem gerdanlığı geri verdi.
+*Eşini koruması altına alması|628|Kervanı ele geçirilen Ebü'l-Âs gece onun evine sığındı. Zeyneb sabah namazında kadınlar tarafından “Ben Ebü'l-Âs'a güvence verdim” diye seslendi. Peygamberimiz bunu kabul etti.
+@rukiyye
+davet|Annesi ve kız kardeşleriyle ilk Müslümanlardan oldu. Bu yüzden Ebû Leheb ailesi onunla yapılan nikâhı bozdu.
+habes|Hz. Osman'la birlikte ilk kafiledeydi. Peygamberimiz onlardan haber alamayınca kaygılandı, iyi olduklarını duyunca dua etti.
+bedir|Ağır hasta olduğu için eşi başında kaldı. Zeyd b. Hârise zafer haberini getirdiğinde onu toprağa veriyorlardı.
+@ukm
+hicret|Kız kardeşi Fâtıma ve üvey annesi Sevde ile birlikte Medine'ye getirildi. Onları almaya Zeyd b. Hârise gitmişti.
+*Hz. Osman'la evliliği|625|Rukıyye'nin vefatına çok üzülen Hz. Osman, Peygamberimizle akrabalığının koptuğunu düşünüyordu. Peygamberimiz onu Ümmü Külsûm'le evlendirdi.
+*Cenazesi|630|Peygamberimiz kabrinin başında oturup sessizce ağladı. “On kızım olsa birer birer Osman'a verirdim” dediği rivayet edilir.
+@fatima
+iskence|Babası secdedeyken müşrikler sırtına deve işkembesi koydu. Küçük Fâtıma koşup onu temizledi ve yapanlara çıkıştı.
+uhud|Babasının yüzündeki kanı yıkadı. Durmayınca bir hasır parçası yakıp külünü yaraya bastı.
+vefat|Babası kulağına önce vefat edeceğini, sonra kendisine ilk onun kavuşacağını söyledi. Önce ağladı, sonra gülümsedi.
+*Tesbih hediyesi||Ev işleri ağır geldiği için yardımcı istedi. Babası ona ve Hz. Ali'ye yatmadan önce 33 kez sübhânallah, 33 elhamdülillâh, 34 Allahüekber demelerini öğretti.
+@abdp
+*Kevser sûresi||Peygamberimizin oğulları küçükken vefat edince bazı müşrikler “soyu kesildi” diye alay etti. Kevser sûresinin bu sözlere cevap olarak indiği aktarılır.
+@ibrahim
+*Doğumu|630|Peygamberimiz sabah sahâbîlere “Bu gece bir oğlum oldu, ona atam İbrâhim'in adını verdim” dedi. Müjdeyi getiren Ebû Râfi'e hediye verdi.
+*Güneş tutulması|632|Vefat ettiği gün güneş tutuldu, insanlar bunu ona bağladı. Peygamberimiz “Güneş ve ay kimsenin ölümü için tutulmaz” diyerek yanlış inancı düzeltti ve namaz kıldırdı.
+@hatice
+hira|“Allah seni asla utandırmaz. Akrabanı gözetir, yoksula yardım edersin” diyerek eşine ilk desteği verdi.
+boykot|Varlıklı bir hanım olduğu hâlde açlık yıllarını ailesiyle geçirdi. Yeğeni Hakîm b. Hizâm ona gizlice buğday ulaştırmaya çalıştı.
+huzun|Boykottan kısa süre sonra vefat etti. Peygamberimiz onu Hacûn'da kendi elleriyle kabre indirdi.
+*Allah'tan selam||Cebrâil'in ona Allah'ın selamını ve cennette bir ev müjdesini getirdiği hadis kitaplarında geçer.
+*Unutulmayan vefa||Peygamberimiz yıllar sonra bile koyun kestiğinde onun arkadaşlarına pay gönderirdi. Kız kardeşi Hâle'nin sesini duyunca heyecanlanırdı.
+@sevde
+habes|İlk eşi Sekrân ile Habeşistan'a gitti. Mekke'ye döndükten sonra eşi vefat etti.
+huzun|Hz. Hatice'nin vefatından sonra evi ve küçük kızları üstlendi. Evlilik teklifini Havle bint Hakîm götürmüştü.
+hayber|Hayber gelirinden kendisine düşen payı yoksullara dağıtırdı. Hz. Ömer'in gönderdiği bir çuval parayı da aynı gün paylaştırdı.
+veda|Kalabalıkta zorlandığı için Müzdelife'den erken ayrılmasına izin verildi. Sonra bir daha hacca gitmedi, evinde kaldı.
+@aise
+hicret|Babasının hazırlığını gördü ve sonradan ayrıntılarıyla anlattı. Hicret hakkında bildiklerimizin çoğu ondan gelir.
+uhud|Eteğini toplayıp sırtında su taşıdı, yaralılara içirdi.
+ifk|Hastalanıp annesinin evine gitti, geceler boyu ağladı. “Ben Yûsuf'un babası gibi diyorum: Bana düşen güzel sabırdır” dedi.
+vefat|Peygamberimiz onun odasında, başı göğsüne yaslıyken vefat etti. Son anda kullandığı misvakı o yumuşatmıştı.
+cemel|Devesinin üzerinde savaşın ortasında kaldı. Hz. Ali onu kardeşi Muhammed'le güvenle geri gönderdi. Sonradan bu günü hatırladıkça ağlardı.
+@hafsa
+bedir|Eşi Huneys Bedir'de savaştı, kısa süre sonra vefat etti. Genç yaşta dul kaldı.
+mushaf|İlk mushafı evinde sakladı. Hz. Osman nüshaları çoğaltmak için ödünç aldı, sonra ona geri verdi.
+*Bal olayı||Peygamberimizin bir sırrını Hz. Âişe'ye söyledi. Tahrîm sûresinin ilk âyetleri bu olay üzerine indi.
+*Okuma yazma||Şifâ bint Abdullah'tan okuma yazma öğrendi. O dönemde bu, kadınlar arasında çok az görülen bir özellikti.
+@zhuzeyme
+uhud|Bazı rivayetlere göre eşi Abdullah b. Cahş bu savaşta şehit düştü. Peygamberimiz onun sahipsiz kalmasını istemedi.
+*Yoksulların annesi|625|Evliliği iki ile sekiz ay arasında sürdü. Cenaze namazını Peygamberimiz kıldırdı. Eşlerinden cenaze namazını kıldırdığı ilk kişi odur, çünkü Hz. Hatice'nin vefatında bu namaz henüz yoktu.
+@useleme
+habes|Necâşî'nin huzurunda yaşananları ayrıntısıyla anlatan odur. Oğlu Seleme orada doğdu.
+hicret|Kucağında oğluyla tek başına yola çıktı. Henüz Müslüman olmayan Osman b. Talha ona Kubâ'ya kadar saygıyla eşlik etti.
+hudeybiye|Peygamberimiz sahâbîlerin durgunluğuna üzülünce “Kimseyle konuşmadan kurbanını kes” dedi. O kesince herkes onu izledi.
+*Kadınlarla ilgili soru||“Kur'an'da niçin hep erkekler anılıyor?” diye sordu. Ahzâb sûresinin erkek ve kadını birlikte anan 35. âyetinin bunun üzerine indiği aktarılır.
+@zcahs
+hicret|Kardeşi Abdullah b. Cahş'ın ailesiyle birlikte hicret etti. Mekke'deki evleri boş kaldı.
+ifk|Hz. Âişe'yi kıskanabilecek konumdaydı ama “Ondan iyilikten başka bir şey bilmiyorum” dedi. Hz. Âişe bu dürüstlüğü hep övdü.
+*Eli en uzun olan|641|Peygamberimiz kendisine ilk kavuşacak eşinin “eli en uzun” olan olduğunu söylemişti. Önce kollarını ölçtüler. Zeyneb vefat edince “uzun el” ile cömertliğin kastedildiğini anladılar.
+@cuveyriye
+ifk|Benî Mustalik seferinde esir düştü. Evliliği sayesinde kabilesinden yaklaşık yüz aile özgürlüğüne kavuştu.
+*Dört cümlelik zikir||Peygamberimiz sabah çıkarken onu zikrederken bıraktı, kuşlukta döndüğünde yerinde buldu. Ona, bütün o vakti karşılayan kısa bir tesbih duası öğretti.
+@safiyyeh
+hayber|Kale alınınca esir düştü. Müslüman olmayı seçti ve dönüş yolunda evlendiler. Peygamberimiz deveye binmesi için dizini basamak yaptı.
+vefat|Hasta Peygamberimize “Keşke senin çektiğini ben çekseydim” dedi. Diğerleri bakışınca Peygamberimiz onun sözünde samimi olduğunu söyledi.
+osman|Kuşatılan halifeye yardım için yola çıktı, katırına vurulup geri çevrildi. Evleri arasına tahta koydurup yiyecek ve su ulaştırdı.
+@uhabibe
+habes|Eşinin ölümüyle yabancı ülkede kızıyla yalnız kaldı. Necâşî'nin hizmetçisi evlilik teklifini getirince sevinçten takılarını ona verdi.
+fetih|Babası Ebû Süfyân antlaşmayı yenilemek için Medine'ye gelince onu Peygamberimizin minderine oturtmadı.
+*On iki rekât||Günde on iki rekât nafile namaz kılana cennette ev yapılacağı hadisini nakletti. “Bunu duyduğumdan beri hiç bırakmadım” dedi.
+@meymune
+umre|Düğün yemeği için Mekke'de kalmak istediler ama Mekkeliler izin vermedi. Düğün şehrin dışındaki Serif'te yapıldı.
+vefat|Peygamberimizin son hastalığı onun evindeyken ağırlaştı. Oradan Hz. Âişe'nin odasına geçti.
+*Yeğenine örnek||Abdullah b. Abbas çocukken bir gece onun evinde kaldı ve Peygamberimizin gece namazını izledi. Bu namazı ayrıntısıyla anlatan hadis böyle doğdu.
+@mariye
+*Medine'ye yolculuk|628|Kız kardeşi Sîrîn'le Mısır'dan geldi. Onları getiren elçi Hâtıb b. Ebû Beltea yolda İslâm'ı anlattı.
+*Oğlunu kaybetmesi|632|İbrâhim hastalanınca kız kardeşiyle başında bekledi. Peygamberimiz çocuğu kucağına aldı ve birlikte ağladılar.
+@hasan
+osman|Kuşatma sırasında halifeyi korumak için kapıda nöbet tuttu ve yaralandı.
+siffin|Babasının yanındaydı. İç savaşın acısını yakından gördü ve sonraki barış kararında bunun payı oldu.
+birlik|Kan dökülmesin diye halifeliği bıraktı. Kendisini kınayanlara “Mülk uğruna sizi öldürtmek istemedim” dedi.
+*Hutbede kucaklanması||Peygamberimiz hutbe okurken iki torunu düşe kalka geldi. Minberden inip ikisini kucağına aldı, sonra hutbesine devam etti.
+@huseyin
+birlik|Ağabeyinin barışını içine sindirmekte zorlandı ama ona uydu ve sözünde durdu.
+kerbela|Son gece yoldaşlarına “Karanlıktan yararlanıp gidin, istedikleri benim” dedi. Hiçbiri ayrılmadı. Ertesi gün bebek oğlu dâhil yakınlarını kaybetti.
+*Dedesinin omzunda||Peygamberimiz onu sokakta oynarken görüp kovaladı, yakalayınca öptü. “Hüseyin bendendir, ben de Hüseyin'denim” dedi.
+@muhsin
+*Adının konulması||Peygamberimiz üç torununa Hasan, Hüseyin ve Muhassin adlarını verdi. Bunların Hz. Hârûn'un oğullarının adlarına karşılık geldiğini söylediği rivayet edilir.
+@zali
+kerbela|Yeğeni Zeynelâbidîn'in üzerine kapanıp “Onu öldürecekseniz beni de öldürün” dedi. Yezîd'in sarayında başını eğmeden konuştu.
+*Annesinden kalan miras||Çocukken annesini kaybetti ve kardeşlerine küçük yaşta sahip çıktı. Kûfe'de babasının halifeliği sırasında kadınlara ders verdiği anlatılır.
+@ukali
+*Gece gelen yardım||Hz. Ömer devriye gezerken doğum sancısı çeken bir yolcu kadın gördü. Ümmü Külsûm'ü çağırdı. O doğuma yardım ederken halife dışarıda yemek pişirdi.
+kerbela|Bu olaya katılıp katılmadığı tartışmalıdır. Kaynakların çoğu onun daha önce vefat ettiğini söyler.
+@umame
+*Namazda omuzda||Peygamberimiz mescidde namaz kıldırırken onu omzunda taşıdı. Secdede yere koyar, kalkarken yeniden alırdı.
+*Gerdanlık||Peygamberimize hediye bir gerdanlık geldi. Eşlerinden birine vereceği sanılırken Ümâme'yi çağırıp onun boynuna taktı.
+birlik|Eşi Hz. Ali 661'de şehit edildi. Hz. Ali'nin vasiyetiyle Mugīre b. Nevfel ile evlendiği aktarılır.
+@aliebulas
+fetih|Peygamberimiz Mekke'ye girerken onu devesinin arkasına bindirdi. Çocuk yaşta bu büyük güne tanık oldu.
+@abdosman
+habes|Müslümanların göç ettiği Habeşistan'da doğdu. Anne ve babası onu gurbette büyüttü.
+*Kısa ömrü|625-26|Annesinin vefatından yaklaşık iki yıl sonra o da vefat etti. Dedesi cenazesinde gözyaşı döktü.
+@ebulas
+bedir|Müşrik ordusundaydı ve esir düştü. Fidyesiz bırakıldı, karşılığında Zeyneb'i Medine'ye göndermeye söz verdi.
+*Emanetleri teslim etmesi|628|Mekke'ye dönüp “Alacağı kalan var mı?” diye sordu. “Hayır” cevabını alınca “Mallarınızı yemek için Müslüman oldu demeyin diye bekledim” deyip imanını açıkladı.
+@hind
+*Peygamberimizi tarif etmesi||Hz. Hasan'a dedesini şöyle anlattı: Yürürken yokuştan iner gibi adım atar, birine dönünce bütün bedeniyle döner, çoğu zaman düşünceli dururdu.
+uhud|Peygamberimizin yanında savaştı.
+cemel|Hz. Ali'nin ordusunda yer aldı ve bu savaşta öldürüldü.
+@hale
+*Sevinçle karşılanması||Peygamberimiz uyurken onun sesini duyunca kalkıp göğsüne bastırdığı aktarılır. Hakkında bilinen tek olay budur.
+@seleme
+habes|Anne ve babası göçmenken orada doğdu.
+hicret|Annesinden koparılırken iki aile onu çekiştirdi, kolu incindi. Bir yıl sonra annesine kavuştu.
+*Ümâme ile evlenmesi||Peygamberimiz onu Hz. Hamza'nın kızıyla evlendirdikten sonra gülerek “Seleme'ye karşılığını ödedim mi?” dedi.
+@omerseleme
+hendek|Abdullah b. Zübeyr'le birlikte kadınların bulunduğu kaledeydi. İki çocuk sırayla birbirinin sırtına çıkıp savaşı izledi.
+cemel|Hz. Ali'nin yanındaydı. Annesi Ümmü Seleme, oğlunu halifeye mektupla göndermişti.
+@zseleme
+*Adının değişmesi||Asıl adı “Berre” (çok iyi) idi. Peygamberimiz “Kendinizi temize çıkarmayın, kimin iyi olduğunu Allah bilir” deyip adını Zeyneb yaptı.
+harre|İki oğlu bu olayda öldürüldü. Biri savaşmadan evinde oturuyordu; onun için daha çok ağladı.
+@durre
+*Süt kardeşliği dersi||Ümmü Habîbe, Peygamberimize onunla evleneceği söylentisini sordu. Peygamberimiz “Süveybe beni de babasını da emzirdi, bana helâl olmaz” dedi.
+@habibe
+habes|Babasının ölümünden sonra annesiyle yabancı bir ülkede kaldı.
+*Dört hanımın hadisi||Annesinden, onun da Zeyneb bint Cahş'tan duyduğu Ye'cûc ve Me'cûc hadisini nakletti. Zincirde dört hanım sahâbî arka arkaya geçer.
+@zeyd
+davet|İlk iman edenlerdendi. Azat edilmiş kölelerden ilk Müslüman o oldu.
+huzun|Tâif'te atılan taşlara karşı kendini siper etti, başı birkaç yerden yarıldı.
+bedir|Zafer müjdesini Peygamberimizin devesiyle Medine'ye getirdi. Oğlu Üsâme'ye sorup inanana kadar teyit ettiler.
+mute|Ordunun ilk kumandanıydı. Sancağı taşırken mızraklarla şehit edildi. Peygamberimiz haberi verirken gözleri doldu.
+@usame
+huneyn|Ordu dağılırken Peygamberimizin yanında kalan az sayıdaki kişiden biriydi.
+veda|Arafat'tan Müzdelife'ye Peygamberimizin devesinde, onun arkasında gitti.
+vefat|Kumandan atandığı ordu Medine dışında bekliyordu. Hz. Ebû Bekir “Onun bağladığı sancağı ben çözmem” diyerek orduyu gönderdi.
+*“Kalbini yardın mı?”|629|Savaşta kelime-i tevhid söyleyen birini korkudan söylüyor diye öldürdü. Peygamberimiz defalarca “Kalbini yarıp baktın mı?” dedi. Üsâme o gün yeniden Müslüman olmayı diledi.
+@ummueymen
+hicret|Yolda susuz kaldı. Gökten sarkıtılmış gibi bir kova su gördüğünü ve ondan içtikten sonra bir daha o kadar susamadığını anlatırdı.
+uhud|Yaralılara su dağıttı. Kaçanların yüzüne toprak atıp “Al şu iği, kılıcını bana ver” dedi.
+hayber|Yaşlı hâliyle sefere katıldı, yaralılarla ilgilendi.
+vefat|Hz. Ebû Bekir ve Hz. Ömer onu ziyaret etti. “Vahiy kesildi diye ağlıyorum” deyince onlar da ağladı.
+@hamza
+davet|Yeğenine hakaret eden Ebû Cehil'e yayıyla vurup “Ben de onun dinindenim” dedi. Müslümanların cesareti arttı.
+bedir|Teke tek dövüşte rakibini yendi. Göğsündeki devekuşu tüyüyle savaş boyunca tanındı.
+uhud|Kılıçla ilerlerken Vahşî'nin fırlattığı mızrakla şehit oldu. Peygamberimiz onun için “şehitlerin efendisi” dedi.
+@abbas
+akabe|Gece buluşmasında yeğeninin yanındaydı. Medinelilere “Onu koruyamayacaksanız şimdiden bırakın” dedi.
+bedir|Esir düşünce fidye için parası olmadığını söyledi. Peygamberimiz, eşine gizlice bıraktığı altınları haber verince şaşırdı.
+fetih|Ebû Süfyân'ı katırının arkasına bindirip Peygamberimize götürdü ve canını kurtardı.
+huneyn|Gür sesiyle “Ey ağacın altında söz verenler!” diye bağırdı, dağılan ordu geri döndü.
+@safiyyeam
+uhud|Kardeşi Hamza'yı görmek istedi. Oğlu durdurunca “Allah yolunda bu azdır, sabredeceğim” dedi ve iki kefenlik bez getirdi.
+hendek|Kalenin çevresinde dolaşan düşmanı bir çadır direğiyle öldürdü.
+vefat|Yeğeni için mersiyeler söyledi: “Ey Allah'ın Resûlü, sen bizim umudumuzdun.”
+@ummulfazl
+bedir|Zafer haberine sevinen köleyi döven Ebû Leheb'in başına çadır direğiyle vurdu. Ebû Leheb birkaç gün sonra hastalıktan öldü.
+veda|Peygamberimizin oruçlu olup olmadığını anlamak için ona süt gönderdi. O da herkesin önünde içti.
+*Rüyası||Peygamberimizin bedeninden bir parçanın evinde olduğunu gördü. Peygamberimiz “Fâtıma'nın bir oğlu olacak, onu sen emzireceksin” dedi. Hz. Hüseyin'i emzirdi.
+@ibnabbas
+vefat|Peygamberimiz vefat ettiğinde on üç yaşlarındaydı. Hemen yaşlı sahâbîlerden hadis toplamaya başladı, kapılarında öğle sıcağında bekledi.
+siffin|Hâricîlerle konuşmaya gitti, itirazlarını Kur'an'la cevapladı. Binlercesi geri döndü.
+tefsir|Haftanın her gününü bir konuya ayırdı: bir gün fıkıh, bir gün tefsir, bir gün şiir ve Arap tarihi.
+*“Allah'ı koru”||Peygamberimizin arkasında binekteyken şu öğüdü aldı: “Allah'ın emirlerini koru ki Allah da seni korusun. Bir şey isteyeceksen Allah'tan iste.”
+@fazl
+huneyn|Peygamberimizin yanından ayrılmayanlardandı.
+veda|Devede Peygamberimizin arkasındayken genç bir kadına bakakaldı. Peygamberimiz eliyle onun yüzünü nazikçe öbür yana çevirdi.
+vefat|Hasta Peygamberimizi kolundan tutup mescide getirdi. Cenazesi yıkanırken su dökülmesine yardım etti.
+@ubabbas
+siffin|Hz. Ali döneminde Yemen valisiydi. Muâviye'nin kumandanı Büsr gelince çekildi. İki küçük oğlu öldürüldü, anneleri acıdan aklını yitirdi.
+birlik|Hz. Hasan'ın öncü birliğini yönetiyordu, gece karşı tarafa geçti. Bu, Hz. Hasan'ın barış kararını hızlandırdı.
+@kusem
+vefat|Peygamberimizi kabre indirenler arasındaydı. Oradan en son çıkanın o olduğu aktarılır.
+siffin|Hz. Ali döneminde Mekke valiliği yaptı.
+*Semerkant seferi|676|Kumandan ona bin pay teklif etti. “Önce beşte biri ayır, insanlara haklarını ver, sonra bana dilediğini ver” dedi.
+@fesed
+boykot|Eşi Ebû Tâlib'in mahallesinde ailesiyle birlikte üç yıl açlık çekti.
+*Küçük yetime annelik||Sekiz yaşında dedesini kaybeden yeğenini evine aldı. Onu kendi çocuklarından önce doyurur, saçını tarardı.
+hicret|İlk hicret eden kadınlardandı. Medine'de gelini Hz. Fâtıma ile işleri bölüştü: O suyu taşıdı, Fâtıma un öğüttü.
+@cafer
+habes|Kral “Yanında Kur'an'dan bir şey var mı?” diye sorunca Meryem sûresini okudu. Necâşî'nin sakalı gözyaşıyla ıslandı.
+hayber|On yılı aşkın gurbetten sonra döndü. Peygamberimiz onu alnından öptü.
+mute|Sancağı sağ eli kesilince soluna, o da kesilince kollarının arasına aldı. Bedeninin ön tarafında elliden fazla yara sayıldı.
+*Yoksulların babası||Ebû Hüreyre onu “yoksullara karşı insanların en iyisi” diye anardı. Evinde ne varsa açlara yedirirdi.
+@akil
+bedir|Müşriklerin arasında esir düştü. Fidyesini amcası Abbas ödedi.
+siffin|Kardeşi Hz. Ali'den borcu için hazineden para istedi. Hz. Ali kızgın demiri yaklaştırıp “Bundan korkuyorsun da beni cehenneme mi çekiyorsun?” dedi.
+kerbela|Oğlu Müslim, Hz. Hüseyin'in elçisi olarak gittiği Kûfe'de öldürüldü. Diğer oğulları da Kerbelâ'da şehit düştü.
+@uhani
+isra|Bir rivayete göre Peygamberimiz o gece onun evindeydi. Sabah “Bunu kimseye anlatma, seni yalanlarlar” diye yalvardı.
+fetih|Evine sığınan iki akrabasını Hz. Ali'ye karşı korudu. Peygamberimiz o gün evinde yıkandı ve sekiz rekât namaz kıldı.
+@eumeys
+habes|Üç oğlunu orada doğurdu. Cenazelerin örtülü sedyeyle taşınması âdetini Habeşistan'da görüp Hz. Fâtıma'ya anlattığı söylenir.
+hayber|Hz. Ömer'e “Siz Peygamberimizin yanındaydınız, biz uzak ve düşman bir ülkedeydik” diye karşılık verdi. Peygamberimiz onu haklı buldu.
+mute|Peygamberimiz Ca'fer'in çocuklarını koklayıp ağlayınca eşinin şehit olduğunu anladı. Komşularından onlara yemek hazırlamaları istendi.
+veda|Yolda oğlu Muhammed'i doğurdu. Peygamberimiz yıkanıp ihrama girmesini söyledi.
+@abdcafer
+mute|Babası şehit olunca Peygamberimiz onu dizine oturttu ve “Onların dünyada da âhirette de velisi benim” dedi.
+siffin|Amcası Hz. Ali'nin ordusunda kumandanlık yaptı.
+kerbela|Yaşlı olduğu için gidemedi ama oğullarını Hz. Hüseyin'le gönderdi.
+*Çocukken ticaret||Peygamberimiz onu oyuncak satarken gördü ve “Allah'ım, onun alışverişine bereket ver” diye dua etti.
+@umhamza
+uhud|Babası Hz. Hamza bu savaşta şehit düştü.
+umre|“Amca, amca!” diye koşunca Hz. Ali elinden tutup Hz. Fâtıma'nın yanına bindirdi. Teyzesinin evinde büyüdü.
+@esufharis
+fetih|Oğluyla çöle gidip açlıktan ölmeyi göze aldığını söyledi. Peygamberimiz yumuşayıp onu kabul etti.
+huneyn|Katırın üzengisini tutup hiç bırakmadı. Peygamberimiz ona “kardeşim” dedi.
+vefat|“Uykum kaçtı, gecem bitmez oldu” diye başlayan bir mersiye söyledi.
+*Kendi kabrini kazması|641|Vefatından üç gün önce Bakī'de kabrini hazırladı. Yakınlarına “Bana ağlamayın, Müslüman olalı bir günah sözü söylemedim” dedi.
+@ebuseleme
+habes|İki kez de Habeşistan'a gidenlerdendi. Mekke'ye dönünce dayısı Ebû Tâlib'in korumasına girdi.
+hicret|Medine'ye ailesinden ayrı gitmek zorunda kaldı. Kubâ'da bir yıl eşini bekledi.
+uhud|Kolundan yaralandı. İyileşti sanılırken yara yeniden açıldı.
+@abdcahs
+habes|Ailesiyle ikinci kafileye katıldı.
+bedir|Savaştan önce Nahle'ye gönderilen birliği yönetti. Esirler konusunda Peygamberimizin görüşünü sorduğu kişiler arasında onun da adı geçer.
+uhud|Kılıcı kırılınca Peygamberimiz ona bir hurma dalı verdi. Dua ettiği gibi şehit oldu.
+@hamne
+uhud|Dayısı ve kardeşi için “Biz Allah'a aitiz” dedi, eşi Mus'ab'ı duyunca feryat etti. Peygamberimiz “Kadının gönlünde eşinin yeri başkadır” dedi.
+ifk|Kız kardeşi Zeyneb'i üstün göstermek için söylentiyi yaydı. Cezasını çekti ve tövbe etti.
+@halime
+*Bereketli yıl|571|Zayıf eşeği yolda herkesi geçti, sütü kesilmiş devesi süt verdi. Komşuları “Aldığın çocuk uğurluymuş” dedi.
+*Göğsün yarılması||Çocuklar koşup “Kardeşimizi iki beyaz giysili adam yatırdı” dedi. Halîme korktu ve onu annesine geri götürdü.
+@seyma
+*Çölde kardeşlik||Küçük kardeşini sıcakta gezdirir, “Bir bulut hep onu gölgeliyordu” diye anlatırdı.
+huneyn|Esirler arasında Peygamberimizin süt kardeşi olduğunu söyledi. Hediyelerle kabilesine döndü.
+@dubaa
+veda|Hasta olduğunu söyledi. Peygamberimiz “Hac et ve ‘Engellendiğim yerde ihramdan çıkarım’ diye şart koş” dedi.
+*Mikdâd'la evliliği||Peygamberimizin amcasının kızı olduğu hâlde eski bir sığınmacıyla evlendirildi. Üstünlüğün soyda değil takvada olduğu böyle gösterildi.
+@ebubekir
+isra|Haberi duyunca “O söylüyorsa doğrudur” dedi ve “Sıddîk” diye anıldı.
+davet|Duyar duymaz iman etti. Hz. Osman, Zübeyr, Talha, Sa'd ve Abdurrahman b. Avf onun davetiyle Müslüman oldu.
+iskence|Bilâl, Âmir b. Füheyre ve başka köleleri satın alıp serbest bıraktı. Kâbe'de öldüresiye dövüldüğü gün ilk sorusu Peygamberimizin durumuydu.
+hicret|Mağarada bir delikten gelen zararlı hayvana karşı ayağını koyduğu anlatılır. Kur'an ondan “ikinin ikincisi” diye söz eder.
+tebuk|Bütün malını getirdi. “Ailene ne bıraktın?” sorusuna “Allah'ı ve Resûlü'nü” dedi.
+vefat|Şaşkın kalabalığa “Kim Muhammed'e tapıyorsa bilsin ki o öldü. Kim Allah'a tapıyorsa bilsin ki Allah diridir” diye seslendi.
+halife|“Bir ip bile verilmese savaşırım” diyerek zekât vermeyenlere karşı kararlı durdu.
+mushaf|Önce “Peygamberimizin yapmadığı işi nasıl yaparım?” diye çekindi. Sonra ikna olup Kur'an'ı toplattı.
+@omer
+davet|Kılıcıyla yola çıktı, kardeşinin evinde Tâhâ sûresini okuyunca “Bu ne güzel söz” dedi. Dârülerkam'a gidip Müslüman oldu.
+hicret|Kâbe'yi tavaf edip müşriklere gideceğini açıkça söylediği anlatılır.
+hudeybiye|“Biz hak üzere değil miyiz?” diye itiraz etti. Sonra bu çıkışına çok pişman oldu, yıllarca sadaka verip oruç tuttu.
+vefat|“Resûlullah ölmedi” diye bağırdı. Hz. Ebû Bekir âyeti okuyunca dizlerinin bağı çözüldü.
+kudus|Kölesiyle deveye sırayla bindi, şehre girerken sıra köledeydi. Kilisede namaz kılmadı; sonradan mescide çevrilmesin diye dışarıda kıldı.
+*Gece devriyesi||Çocuklarını taş kaynatarak avutan bir anne gördü. Un çuvalını kendi sırtında taşıdı ve yemeği kendisi pişirdi.
+@osman
+habes|Eşi Rukıyye ile ilk yola çıkanlardandı.
+bedir|Hasta eşinin başında kaldı ama savaşa katılmış sayıldı ve payını aldı.
+hudeybiye|Mekke'ye elçi gitti. “İstersen Kâbe'yi tavaf et” dediler, “Peygamberimiz etmeden etmem” dedi.
+tebuk|Yüzlerce deve ve bin altın verdi. Peygamberimiz “Bundan sonra yaptığı Osman'a zarar vermez” dedi.
+mushaf|Kur'an nüshalarını çoğaltıp şehirlere gönderdi.
+osman|Kendisini korumak isteyenlere “Bana iyilik etmek isteyen silahını bıraksın” dedi. Oruçluyken şehit edildi.
+@ali
+davet|Peygamberimiz akrabalarını yemeğe çağırıp yardımcı aradığında ayağa kalkan tek kişi oydu.
+hicret|Peygamberimizin yatağında yattı. Üç gün emanetleri dağıttı, sonra yürüyerek Medine'ye gitti; ayakları yara içindeydi.
+hendek|Hendeği aşan ünlü savaşçı Amr b. Abdüved'i teke tek dövüşte yendi.
+hayber|Gözleri ağrıyordu, Peygamberimizin duasıyla iyileşti. Sancağı alıp kaleyi fethetti.
+tebuk|Medine'de bırakılınca üzüldü. Peygamberimiz “Mûsâ'nın yanında Hârûn ne ise sen de benim yanımda osun” dedi.
+siffin|Hakemlerin sonucunu kabul etmedi. Ayrılan Hâricîlerle Nehrevan'da savaşmak zorunda kaldı.
+*“Ebû Türâb” adı||Hz. Fâtıma'ya kırılıp mescidde toprağın üstünde uyuyakaldı. Peygamberimiz üzerindeki tozu silip “Kalk ey toprağın babası” dedi. Bu adı çok severdi.
+@ebukuhafe
+hicret|Oğlunun bütün parayı götürdüğünü duyunca kaygılandı. Torunu Esmâ taş dolu bir keseyle onu yatıştırdı.
+fetih|Saçı sakalı bembeyazdı. Peygamberimiz göğsüne dokunup Müslüman olmasını istedi, o da kabul etti.
+halife|Oğlunun seçildiğini duyunca “Hâşimoğulları ve Mahzûmoğulları razı oldu mu?” diye sordu. “Evet” denilince şükretti.
+@ummulhayr
+davet|Dövülen oğlu yemek yemeyip Peygamberimizi görmek isteyince ona destek olup Dârülerkam'a götürdü. O gece Müslüman oldu.
+@ummuruman
+hicret|Kızları ve oğluyla sonradan yola çıktı. Âişe'nin devesi ürkünce çok korktu ama deve kendiliğinden durdu.
+ifk|Kızına “Üzülme, güzel ve sevilen kadınlar hakkında çok konuşulur” diyerek onu sakinleştirmeye çalıştı.
+@esma
+hicret|Hamileyken mağaraya yiyecek taşıdı. Ebû Cehil'in tokadıyla küpesi düştü ama babasının yerini söylemedi.
+hudeybiye|Müslüman olmayan annesi hediyeyle geldi. Kabul edip edemeyeceğini sordurdu, Peygamberimiz “Annene iyi davran” dedi.
+yermuk|Eşi Zübeyr'le birlikte orduda bulunan kadınlar arasındaydı.
+harre|Oğlu Abdullah'ı ölüme uğurlarken “Kesilen koyuna derisinin yüzülmesi acı vermez” dedi. Haccâc'ın yüzüne karşı onu zalimlikle suçladı.
+@abdeb
+hicret|Gündüz Mekkelileri dinledi, gece haberleri mağaraya götürdü. Onun ayak izlerini çoban Âmir'in koyunları silerdi.
+huneyn|Tâif kuşatmasında okla yaralandı. Yarası yaklaşık iki yıl sonra açıldı ve vefat etti.
+@abdureb
+bedir|Karşı saftayken babasına rastladığını ve ondan uzaklaştığını sonradan anlattı.
+veda|Kız kardeşi Âişe'ye Ten'îm'den umre yaptırdı. Bugün “Âişe Mescidi” denilen yer bu olayla bilinir.
+yemame|Kuşatılan bahçede düşman kumandanı Muhakkem'i okla vurdu.
+vefat|Elindeki misvakı Hz. Âişe aldı, yumuşatıp Peygamberimize verdi.
+@muheb
+veda|Hac yolunda, Zülhuleyfe'de doğdu. Annesi loğusa hâliyle hacca devam etti.
+osman|Halifenin evine girdi ve sakalını tuttu. “Baban olsa bunu yapmazdı” sözünü duyunca utanıp çıktı.
+cemel|Hz. Ali'nin yanındaydı. Savaş bitince ablası Âişe'yi devenin üstündeki tahtırevandan indirdi.
+siffin|Mısır valisiyken Muâviye'nin gönderdiği orduya yenildi ve öldürüldü.
+@zeynebmazun
+habes|Kardeşleri Osman, Kudâme ve Abdullah Habeşistan'a giden Müslümanlardandı.
+hicret|Bazı kaynaklara göre eşi ve çocuklarıyla Medine'ye göçtü, bazılarına göre ondan önce vefat etti.
+@ibnomer
+uhud|On dört yaşında başvurdu, geri çevrildi. Ertesi büyük savaşta, on beşinde kabul edildi. Bu, ergenlik yaşı için delil sayıldı.
+hendek|İlk kez savaşa katıldı.
+yermuk|Suriye fetihlerine katılanlardandı.
+siffin|Hiçbir tarafa katılmadı. “Müslüman Müslümanla savaşırken elimi çektim” dedi.
+*Çobanın cevabı||Bir çobanı denemek için “Koyunu bana sat, sahibine kurt yedi dersin” dedi. Çoban “Peki Allah nerede?” deyince ağladı, onu satın alıp serbest bıraktı.
+@asim
+*Annesinde kalması||Babası onu Kubâ'da oynarken görüp almak istedi. Büyükannesi karşı çıktı. Halife Hz. Ebû Bekir çocuğu büyükannesine verdi. Karar, çocuğun bakım hakkında örnek oldu.
+*Dürüst gelin||Süte su katmayı reddeden kızın dürüstlüğünü duyan Hz. Ömer, onu Âsım'la evlendirdi. Ömer b. Abdülazîz bu soydan geldi.
+@zhattab
+uhud|Hz. Ömer'in verdiği zırhı çıkardı: “Senin istediğin şehitliği ben de istiyorum.”
+yemame|Ordu dağılırken “Düşmanı yenene ya da Rabbime kavuşana kadar konuşmayacağım” dedi. Reccâl'i öldürdü ve şehit düştü.
+@fhattab
+davet|Ağabeyinin tokadıyla yüzü kanadı ama okudukları sayfayı temizlenmeden ona vermedi. Hz. Ömer yıkanıp okudu ve kalbi yumuşadı.
+iskence|Baygın Hz. Ebû Bekir'e gizlice Peygamberimizin sağ olduğunu haber verdi ve onu Dârülerkam'a götürdü.
+@atike
+huneyn|İlk eşi Abdullah Tâif'te yaralandı, sonra vefat etti.
+*Mescide gitmesi||Eşi Hz. Ömer hoşlanmasa da mescide giderdi. “Neden yasaklamıyor?” diyenlere “Peygamberimiz kadınları mescidden alıkoymayın dediği için” denildi.
+cemel|Eşi Zübeyr bu olayın ardından öldürüldü. Onun için söylediği mersiye meşhurdur.
+@erva
+davet|Oğlu Osman'ın Müslüman oluşuna karşı çıkmadı, sonra kendisi de iman etti.
+hudeybiye|Kızı Ümmü Külsûm antlaşmadan sonra tek başına Medine'ye kaçtı. Mümtehine sûresinin 10. âyeti hicret eden kadınların geri verilmemesini emretti.
+@zubeyr
+habes|İlk kafiledeydi. Necâşî'nin iç savaşında Nil'i şişirilmiş tulumla geçip haber getirdi.
+bedir|Müslümanların iki atlısından biriydi. Sarı sarığıyla tanındı.
+hendek|Benî Kurayza'dan haber getirmek için üç kez gönüllü oldu. Peygamberimiz “Her peygamberin bir havârisi var, benimki Zübeyr” dedi.
+yermuk|Bizans saflarını bir uçtan öbür uca iki kez yardı.
+kudus|Mısır'da Babilon kalesinin duvarına merdivenle ilk çıkan oydu.
+cemel|Hz. Ali ona Peygamberimizin bir sözünü hatırlatınca savaşı bıraktı. Yolda namaz kılarken öldürüldü.
+@talha
+iskence|Hz. Ebû Bekir'le aynı ipe bağlanıp dövüldü. Bu yüzden ikisine “iki arkadaş” denildi.
+bedir|Kervanı gözetlemeye gönderildiği için savaşta yoktu. Yine de pay aldı.
+uhud|Yaralı Peygamberimizi sırtına alıp kayalığa çıkardı. Vücudunda yetmişten fazla yara vardı.
+cemel|Savaştan çekilirken okla vuruldu. Hz. Ali yüzündeki tozu silip ağladı.
+@abdavf
+habes|Habeşistan'a giden muhacirlerdendi.
+kardeslik|Kardeşi Sa'd'ın mal teklifini kabul etmedi, çarşıda peynir ve yağ satarak başladı.
+tebuk|Peygamberimiz abdest almaya gidip gecikince sabah namazını o kıldırdı. Peygamberimiz de arkasında kıldı. Malının yarısını da bağışladı.
+*Halife seçimi|644|Şûrada adaylıktan çekildi. Üç gece Medine'de herkesin görüşünü sordu ve Hz. Osman'ı ilan etti.
+*Yedi yüz develik kervan||Kervanı Medine'yi inletti. Hz. Âişe'den bir hadis duyunca bütün yükü develeriyle birlikte bağışladı.
+@sad
+boykot|Açlıktan bir gece ayağına değen kuru deri parçasını yıkayıp pişirdiğini ve onunla üç gün idare ettiğini anlattı.
+iskence|Annesi günlerce yemedi. Oğlunun kararlılığını görünce açlık grevini bıraktı.
+uhud|Peygamberimiz ona okları birer birer uzattı ve “At!” dedi.
+kadisiye|Hasta olduğu için orduyu yüksek bir yerden yönetti. Dicle'yi atlarla geçip Medâin'e girdi.
+siffin|Çöle çekilip koyunlarına baktı. “Mümini kâfirden ayıran bir kılıç verin, o zaman savaşırım” dedi.
+@saidzeyd
+davet|Eşi Fâtıma ile Kur'an okurken Hz. Ömer'in baskınına uğradı ve dövüldü.
+bedir|Talha ile kervanı gözetlemeye gitti, savaşa yetişemedi ama pay aldı.
+yermuk|Piyadelerin başındaydı ve en önde savaştı.
+@ebuubeyde
+bedir|Karşı saftaki babasıyla karşılaştığı ve savaşmak zorunda kaldığı aktarılır.
+uhud|Peygamberimizin yanağına saplanan iki halkayı dişleriyle çekti, iki ön dişi kırıldı.
+halife|Hz. Ömer ona bağlılık sözü vermek istedi. “Aramızda Ebû Bekir varken mi?” dedi.
+kudus|Hz. Ömer vebadan kurtarmak için onu çağırdı. “Askerimi bırakamam” diye cevap yazdı ve vebadan vefat etti.
+@ibnmesud
+iskence|Kâbe'de Rahmân sûresini sesli okudu, yüzü gözü şişene kadar dövüldü. “İsterseniz yarın yine okurum” dedi.
+bedir|Yaralı Ebû Cehil'in başına dikildi. Peygamberimiz onun için “Bu ümmetin Firavunu” demişti.
+kufe|Hz. Ömer'in görevlendirmesiyle Kûfe'de Kur'an ve fıkıh öğretti. Hadis aktarırken yanılmaktan korkup titrerdi.
+*Peygamberimize Kur'an okuması||Peygamberimiz “Bana Kur'an oku, başkasından dinlemeyi severim” dedi. Nisâ sûresini okurken başını kaldırdı ve onun ağladığını gördü.
+@bilal
+iskence|Boynuna ip takılıp Mekke sokaklarında dolaştırıldı. Hz. Ebû Bekir onu alınca Hz. Ömer “Efendimiz, efendimizi azat etti” derdi.
+kardeslik|İlk ezanı okudu. Sabah ezanına “Namaz uykudan hayırlıdır” sözünü ekledi, Peygamberimiz beğendi.
+bedir|Kendisine işkence eden Ümeyye b. Halef'i gördü ve ensarla birlikte peşine düştü.
+fetih|Kâbe'nin üstünde ezan okudu. Bir zamanlar köle olduğu şehirde herkes onu dinledi.
+@yasir
+iskence|Eşi ve oğluyla kızgın kumda işkence gördü ve bu işkenceler sırasında öldü.
+@sumeyye
+iskence|Yaşlı ve güçsüzdü ama Ebû Cehil'in istediği sözü söylemedi. Mızrakla öldürüldü ve İslâm'ın ilk şehidi oldu.
+@ammar
+iskence|Suya batırılıp dayanamadığı bir anda istenen sözü söyledi. Peygamberimiz gözyaşını silip “Yine zorlarlarsa yine söyle” dedi.
+kardeslik|Mescid yapılırken iki kerpiç taşıdı: “Biri benim, biri Peygamberimiz için.”
+yemame|Kulağı kesildiği hâlde bir kayanın üstünden kaçanları geri çağırdı.
+siffin|Doksanını aşmıştı. Bir yudum süt içti, “Peygamberimiz son içeceğimin süt olacağını söylemişti” dedi ve şehit düştü.
+@musab
+habes|Annesinin hapsinden kaçıp Habeşistan'a gitti.
+akabe|Medine'ye öğretmen gönderildi. Kılıçla gelen Üseyd'e “Otur dinle, beğenmezsen gideriz” dedi. Üseyd dinleyince Müslüman oldu.
+bedir|Muhacirlerin sancağını taşıdı.
+uhud|Sancağı bırakmadan şehit oldu. Zırhıyla Peygamberimize benzediği için düşman “Muhammed'i öldürdüm” diye bağırdı.
+@omazun
+habes|İlk kafileyi yönettiği söylenir.
+iskence|Kendisine sağlanan korumayı herkesin önünde geri verdi. Yüzüne yumruk yiyince “Öbür gözüm de bunu bekliyor” dedi.
+bedir|Oğlu ve iki kardeşiyle birlikte savaştı.
+*Ölçülü ibadet||Evlenmeden, hep oruçla yaşamak istedi. Peygamberimiz izin vermedi, “Ben senin için örnek değil miyim?” diye sordu.
+@halid
+uhud|O gün karşı taraftaydı. Okçuların ayrıldığını görünce arkadan saldırıp savaşın yönünü değiştirdi.
+mute|Sancağı alınca birliklerin yerini değiştirdi, orduyu kurtardı. “Allah'ın kılıcı” adını burada aldı.
+fetih|Şehre güneyden giren kolu yönetti. Karşı koyan küçük bir grupla çatıştı.
+yemame|Müseylime'nin ordusunu yendi.
+yermuk|Savaşın ortasında görevden alındığı haberi geldi. Bozmadan savaşı sürdürdü: “Ömer için değil, Allah için savaşıyorum.”
+@amr
+habes|O sırada Müslüman değildi. Göç edenleri geri istemek için Necâşî'ye gitti ama eli boş döndü.
+yermuk|Ordunun bir kanadını yönetti.
+kudus|Mısır'ı fethetti. Çadırını toplarken üzerinde yuva yapan güvercini görüp çadırı bıraktırdığı, Fustat (çadır) adının buradan geldiği anlatılır.
+siffin|Kur'an yapraklarını mızraklara takma fikrini verdiği aktarılır. Hakem olarak Muâviye'yi temsil etti.
+@abdamr
+siffin|Babasının ısrarıyla geldi ama kılıç çekmedi. “Keşke yirmi yıl önce ölseydim” dedi.
+hadis|Defterini Peygamberimizin izniyle tutmuştu. “Yaz, bu ağızdan haktan başka söz çıkmaz” cevabını almıştı.
+*Komşuya koyun||Evinde koyun kesilince önce yahudi komşusuna pay gönderdi. Peygamberimizin komşu hakkındaki sözlerini hatırlattı.
+@ebusufyan
+bedir|Kervanını sahil yolundan kaçırdı. Mekke ordusu onu korumak için yola çıkmıştı.
+uhud|Mekke ordusunun başındaydı. Savaş sonunda “Bugün Bedir'in karşılığıdır” diye bağırdı.
+hendek|Müttefik ordusunu yönetti. Fırtına çıkınca geri dönme emrini verdi.
+fetih|Müslüman oldu. “Ebû Süfyân'ın evine giren güvendedir” diye ilan edildi.
+yermuk|Yaşlı hâliyle askerler arasında dolaşıp “Bu, Allah'ın günlerinden bir gündür” diye bağırdı.
+@hindutbe
+bedir|Babasını, amcasını ve kardeşini kaybetti, öç almaya yemin etti.
+uhud|Def çalıp orduyu coşturdu. Hz. Hamza'nın bedenine saygısızlık ettiği aktarılır.
+fetih|Yüzünü örtüp geldi. “Hırsızlık yapmayın” denince “Ebû Süfyân cimri, malından alabilir miyim?” diye sordu.
+yermuk|Kaçanların atlarına sopayla vurup onları geri gönderdi.
+@muaviye
+kibris|Hz. Osman'ı ikna edip ilk donanmayı kurdurdu ve sefere bizzat katıldı.
+siffin|Suriye ordusunun başındaydı.
+birlik|Hz. Hasan'la anlaşıp halife oldu.
+istanbul|Şehri kuşatan orduyu gönderdi.
+@ebuzer
+davet|Üç gün aç dolaştı, kimseye soramadı. Hz. Ali onu gizlice Peygamberimize götürdü.
+iskence|Kâbe'de imanını haykırınca dövüldü. Hz. Abbas “Bu adam kervan yolunuzdaki Gıfâr kabilesinden” diyerek onu kurtardı.
+tebuk|Devesi yorulunca yükünü sırtına alıp çölde yürüyerek orduya yetişti. Peygamberimiz “Yalnız yürür, yalnız ölür” dedi.
+*“Sende Câhiliye var”||Birine annesinin rengiyle hakaret etti. Peygamberimiz onu uyardı. Bundan sonra hizmetçisine kendi giydiğinden giydirdi.
+@selman
+hendek|Hendek kazılmasını önerdi. Muhacirler de ensar da “O bizdendir” deyince Peygamberimiz “Selmân ailemizdendir” dedi.
+kardeslik|Kardeşi Ebü'd-Derdâ'nın evini ihmal ettiğini görünce “Rabbinin, bedeninin ve ailenin sende hakkı var” dedi.
+kadisiye|Farsça bildiği için İranlılara İslâm'ı anlattı. Sonra Medâin'e vali oldu.
+*Üç işaret||Rahipten üç işaret öğrenmişti: Sadaka yemez, hediye kabul eder, sırtında mühür vardır. Hurma götürüp ikisini denedi, üçüncüsünü görünce ağladı.
+@ebuhureyre
+hayber|Medine'ye geldiğinde Peygamberimiz Hayber'deydi, oraya gidip ona katıldı.
+*Bir bardak süt||Açlıktan yolda bekledi. Peygamberimiz bir bardak sütü önce Suffe'dekilere dağıttırdı. Herkes doydu, en son “Sen de iç” dedi.
+*Annesinin Müslüman oluşu||Annesi Peygamberimize kötü söz söyleyince ağlayarak dua istedi. Eve döndüğünde annesi yıkanmış, şehadet getiriyordu.
+@mikdad
+bedir|“Bizi nereye götürürsen seninle geliriz” konuşmasıyla herkese cesaret verdi. Atıyla savaştı.
+kudus|Mısır'ın fethine katılan ünlü savaşçılardandı.
+*Süt ve üç keçi||Aç kalıp Peygamberimizin süt payını içti ve pişman oldu. Keçiler yeniden süt verince Peygamberimiz güldü: “Bu Allah'ın rahmetidir.”
+@suheyb
+iskence|Kabilesi olmadığı için işkence gördü.
+hicret|Peşine düşenlere ok torbasını gösterdi, sonra malının yerini söyleyip kurtuldu. Bakara sûresinin 207. âyetinin onun için indiği aktarılır.
+*Gözü ağrırken hurma||Bir gözü ağrıdığı hâlde hurma yiyordu. Peygamberimiz şaşırınca “Öbür tarafla çiğniyorum” dedi, onu güldürdü.
+@mektum
+akabe|Mus'ab ile birlikte Medine'de Kur'an öğretti.
+bedir|Medine'de namaz kıldırmak için bırakıldı.
+kadisiye|Görmediği hâlde zırh giyip siyah sancağı tuttu: “Ben kaçamam, sancağı bana verin.”
+*Mescide gelme||Yol gösterecek kimsesi olmadığını söyleyip evde kılmak için izin istedi. Peygamberimiz “Ezanı duyuyor musun?” diye sordu, “Evet” deyince gelmesini istedi.
+@huzeyfe
+uhud|Babası yanlışlıkla Müslümanlarca öldürüldü. “Allah sizi bağışlasın” deyip kan bedelini yoksullara verdi.
+hendek|Dondurucu gecede düşman çadırlarına girdi. Yanındakine “Sen kimsin?” diye sorarak yakalanmaktan kurtuldu.
+mushaf|Kafkasya'da askerlerin okuyuş tartışmasını görüp Hz. Osman'a koştu: “Bu ümmete yetiş.”
+@ibnzubeyr
+hicret|Medine'de muhacirlerin ilk çocuğu olarak doğdu. Ağzına giren ilk şey, Peygamberimizin çiğnediği hurmaydı.
+mushaf|Kur'an nüshalarını çoğaltan heyetteydi.
+osman|Halifenin evini savunanlar arasındaydı.
+harre|Kuşatmada Kâbe'nin yanında savaşarak şehit oldu. Annesinin sözüyle son güne kadar direndi.
+*Hz. Ömer'den kaçmaması||Çocuklar Hz. Ömer'i görünce kaçtı, o durdu. “Suçum yok ki korkayım, yol dar değil ki açayım” dedi.
+@ebueyyub
+akabe|İkinci Akabe buluşmasında bağlılık sözü verdi.
+hicret|Peygamberimizi evinde ağırladı. Üst katta su kabı kırılınca aşağıya damlamasın diye yorganıyla kuruladı.
+ifk|Eşi söylentiyi açınca “Sen böyle bir şey yapar mısın? Âişe senden daha hayırlıdır” dedi.
+istanbul|Hastalanınca “Beni düşman toprağında gidebildiğiniz en uzak yere gömün” diye vasiyet etti.
+@sadmuaz
+akabe|Mus'ab'ı dinleyip Müslüman oldu. Akşama kadar bütün boyu onu izledi.
+bedir|“Bizi denize sürsen seninle dalarız” diyerek ensarın desteğini bildirdi.
+hendek|Kolundaki damar okla kesildi. Peygamberimiz mescide onun için çadır kurdurdu.
+@sadubade
+akabe|On iki temsilciden biriydi. Dönüşte Mekkeliler onu yakalayıp dövdü.
+fetih|“Bugün savaş günüdür” deyince Peygamberimiz sancağı ondan alıp oğluna verdi: “Bugün merhamet günüdür.”
+halife|Ensar onu halife yapmak istiyordu. Sonunda Hz. Ebû Bekir seçildi.
+*Annesi için kuyu||Annesi vefat edince adına ne yapabileceğini sordu. Peygamberimiz suyu önerdi, o da bir kuyu açtırdı.
+@ummusuleym
+kardeslik|“Hediye edecek bir şeyim yok, oğlum sana hizmet etsin” diyerek Enes'i getirdi.
+uhud|Hz. Âişe ile birlikte kırbalarla su taşıdı.
+huneyn|Hamileyken beline hançer taktı. “Bana yaklaşan olursa karnını yararım” dedi, Peygamberimiz güldü.
+*Emaneti geri vermek||Oğlu ölünce eşine “Emanet verenler geri isterse ne yaparsın?” diye sordu. “Geri veririm” deyince haberi söyledi.
+@enes
+bedir|Çocuk yaşta Peygamberimize hizmet için oradaydı.
+hayber|Yolculukta Peygamberimizin hizmetindeydi, onun sık sık borçtan ve üzüntüden Allah'a sığındığını duydu.
+vefat|“Medine'ye geldiği gün her şey aydınlandı, vefat ettiği gün her şey karardı” dedi.
+tefsir|Basra'da ders verdi. Hasan-ı Basrî ve İbn Sîrîn'i yetiştirenlerdendi.
+*Serçesi ölen kardeş||Küçük kardeşinin serçesi ölmüştü. Peygamberimiz çocuğu neşelendirmek için “Ey Ebû Umeyr, serçecik ne yaptı?” diye şaka yaptı.
+@ebutalha
+uhud|Göğsünü siper edip “Göğsüm göğsünün önünde” dedi. O gün iki üç yay kırdı.
+hayber|Peygamberimizin arkadaşı olarak atını onun yanında sürdü.
+vefat|Peygamberimizin kabrini Medine usulüne göre kazdı.
+*Lambayı söndüren ev||Misafire yetecek yemek yoktu. Eşi lambayı söndürdü, yer gibi yaptılar. Haşr sûresinin 9. âyetinin bu fedakârlık üzerine indiği aktarılır.
+@ummuharam
+kibris|Peygamberimizin müjdelediği deniz seferine katıldı. Karaya çıkınca bineğinden düşüp şehit sayıldı.
+*Gülümseyerek uyanış||Peygamberimiz evinde uyuyup gülümseyerek uyandı. “Ümmetimden denizde sultanlar gibi gidenleri gördüm” dedi.
+@ubade
+akabe|Üç buluşmada da vardı. Verilen sözleri kelimesi kelimesine anlatan hadisi o nakletti.
+kudus|Mısır hükümdarıyla görüşen on kişinin başındaydı. Hükümdar onun iri ve siyahî görünüşünden çekinince arkadaşları “En üstünümüz odur” dedi.
+kibris|Eşi Ümmü Harâm'la gemiye bindi, eşini adada toprağa verdi.
+@muaz
+akabe|On sekiz yaşında söz verdi. Dönünce arkadaşlarıyla reislerinin putunu gizlice çöpe attılar.
+tebuk|Yolda Peygamberimize “Beni cennete götürecek işi söyle” diye sordu. Cevap, dili tutmaya kadar uzanan meşhur öğüttür.
+kudus|Amvâs vebasında oğullarını, sonra kendi hayatını kaybetti. “Hoş geldin ölüm” dediği aktarılır.
+*Yemen'e uğurlanması|630-31|Peygamberimiz yaya, o binek üstündeydi. “Kolaylaştırın, zorlaştırmayın, müjdeleyin, nefret ettirmeyin” öğüdünü aldı.
+@ubey
+akabe|İkinci Akabe buluşmasına katıldı.
+mushaf|Kur'an'ı ezbere bilen sahâbî olarak çoğaltma çalışmasına katkı verdi.
+*Kur'an'ın en büyük âyeti||Peygamberimiz sordu, o “Âyetü'l-Kürsî” dedi. Göğsüne dokunup “İlim sana kutlu olsun” dedi.
+*Teravih|635|Mescidde herkes ayrı kılıyordu. Hz. Ömer cemaati onun arkasında topladı.
+@zsabit
+bedir|On üç yaşında kendisinden uzun bir kılıçla geldi, küçük olduğu için geri çevrildi ve ağladı.
+tebuk|Kabilesinin sancağı ona verildi. Peygamberimiz “Kur'an'ı en çok bilen öne geçer” dedi.
+halife|“Peygamberimiz muhacirdendi, biz onun yardımcısıydık, halifenin de yardımcısı oluruz” diyerek ensarı yatıştırdı.
+mushaf|Parçaları kemik, deri ve hurma dallarından, ezberlerle karşılaştırarak topladı.
+@ebudderda
+kardeslik|Kardeşi Selmân ona ibadette ölçülü olmayı öğretti.
+uhud|Peygamberimiz savaştaki yiğitliğini övdü.
+kibris|Zafer günü ağladı: “Allah'ın emrini bırakan bir millet ne kadar değersizleşiyor.”
+*Kötü söze cevap||Kendisine hakaret edene “Sövmede aşırı gitme, barışa yer bırak” dedi.
+@nesibe
+akabe|Buluşmadaki iki kadından biriydi.
+uhud|Yaralı oğlunun yarasını sarıp “Kalk, savaş” dedi. Kendisi omzundan derin bir yara aldı.
+hudeybiye|Ağacın altındaki biata katıldı.
+yemame|On bir yerinden yaralandı, bir elini kaybetti.
+@cabir
+akabe|Babasıyla geldi. Oradakilerin en küçüklerindendi.
+uhud|Babası Abdullah savaşın ilk şehitlerindendi. Peygamberimiz “Melekler onu kanatlarıyla gölgeledi” dedi.
+hendek|Evindeki tek oğlağı pişirdi. Peygamberimiz bütün kazıcıları çağırdı, herkes doydu.
+veda|Haccın her adımını anlattığı uzun hadis, hac kurallarının ana kaynağıdır.
+@ebusaid
+uhud|On üç yaşında geri çevrildi. Babası Mâlik, Peygamberimizin yarasını temizleyenlerdendi ve şehit oldu.
+hendek|Bundan sonraki bütün büyük savaşlara katıldı.
+harre|Bir mağaraya sığındı. Peşinden giren askere kılıç çekmedi, asker onu tanıyınca bıraktı.
+*Kur'an'la tedavi||Bir yolculukta akrebin soktuğu bir reise Fâtiha okudu. Peygamberimiz gülümseyip bunu onayladı.
+@hanzala
+uhud|Düğününün ertesi sabahı savaşa koştu. Şehit olunca meleklerin onu yıkadığı bildirildi.
+@sadrebi
+akabe|Temsilcilerden biri seçildi.
+kardeslik|Abdurrahman b. Avf'a malının yarısını teklif etti.
+uhud|Son nefesinde ensara “Peygamberinizi koruyun” haberini gönderdi.
+@revaha
+akabe|Temsilcilerdendi. “Karşılığında ne var?” diye sordu, “Cennet” cevabını alınca “Bu ne kârlı alışveriş” dedi.
+bedir|Zafer haberini Medine'nin yukarı mahallelerine o duyurdu.
+hendek|Toprak taşırken onun beyitleri hep birlikte söylendi.
+umre|Peygamberimizin önünde şiir okudu. Hz. Ömer durdurmak isteyince “Bırak, sözleri oklardan etkili” denildi.
+mute|Duraksayan nefsine “Ey nefsim, öldürülmesen de öleceksin” dedi ve ilerledi.
+@hassan
+ifk|Söylentiye karıştı ve cezalandırıldı. Hz. Âişe sonradan onu kötületmedi: “O, Peygamberimizi savunurdu.”
+hendek|Kadınların bulunduğu kalede kaldı.
+vefat|Peygamberimizin ardından “Sen gözümün bebeğiydin” diye başlayan ağıtı söyledi.
+@esmayezid
+*Kadınların elçisi||“Biz kadınlar evde kalıyoruz, sevapta payımız yok mu?” diye sordu. Peygamberimiz sahâbîlere dönüp “Bundan güzel soru duydunuz mu?” dedi.
+hudeybiye|Ağacın altında söz verenlerdendi.
+yermuk|Çadır direğiyle savaştığı anlatılır.
+@evfa
+hudeybiye|Rıdvân biatına katıldı.
+huneyn|Kolundan aldığı yarayı yıllar sonra bile gösterirdi.
+kufe|Kûfe'ye yerleşti ve orada en son vefat eden sahâbî oldu.
+@tufeyl
+veda|Çocukken Peygamberimizi Kâbe'de, elindeki değneği Hacerülesved'e uzatırken gördüğünü anlattı.
+siffin|Hz. Ali'nin yanında savaştı.
+*Son tanık|718-19|“Bugün yeryüzünde onu gören benden başka kimse yok” dedi. Vefatıyla sahâbe dönemi kapandı.
+@zeynelabidin
+kerbela|Ağır hasta yatarken halası Zeyneb onu korudu. Şam camisinde Peygamberimizin soyunu anlatan etkili bir konuşma yaptığı aktarılır.
+harre|Savaşa katılmadı. Evine sığınan aileleri korudu, düşman kabilesinden kadınlara bile yer verdi.
+*Hacerülesved'e yol açılması||Tavafta kalabalık halife adayı Hişâm'a yol vermedi ama ona açıldı. Şair Ferezdak bunu ünlü kasidesinde anlattı.
+@bakir
+kerbela|Yaklaşık dört yaşındayken ailesiyle oradaydı.
+yedi|Medine'nin en büyük âlimlerinden sayılırdı. İnsanlar uzak şehirlerden soru sormaya gelirdi.
+kufe|Ebû Hanîfe'ye kıyas hakkında sorular sorduğu ve verdiği cevaplardan memnun kaldığı anlatılır.
+@musenna
+kerbela|Yaralı düştü. Anne tarafından bir akrabası onu tanıyıp kurtardı.
+*Sevginin ölçüsü||Aileyi aşırı yüceltenlere “Bizi Allah için sevin. Allah'a karşı gelirsek bizi sevmeyin” dediği aktarılır.
+@fhuseyin
+kerbela|Babasını ve kardeşlerini kaybetti, esirlerle Şam'a götürüldü.
+hadis|Büyüklerinden duyduğu hadisleri aktardı. Ömer b. Abdülazîz ona saygı gösterirdi.
+@hanefiyye
+cemel|Babasının sancağını taşıdı.
+kerbela|Ağabeyine “Mekke'ye git, bir şehre bağlanma” öğüdünü verdi, kendisi Medine'de kaldı.
+harre|Abdullah b. Zübeyr'e söz vermediği için Mekke'de hapsedildi. Kûfe'den gelen atlılar onu kurtardı.
+@aliabbas
+tefsir|Babası İbn Abbas'ın derslerinde yetişti.
+*Beş yüz zeytin ağacı||Bahçesindeki beş yüz ağacın her birinin altında iki rekât namaz kıldığı anlatılır.
+@kasimm
+siffin|Babası Mısır'da öldürülünce halası Hz. Âişe'nin yanında büyüdü.
+yedi|Yedi fakihten biriydi. Bir soruya “Bilmiyorum” deyip “Bilmeden konuşmaktansa cahil yaşamak iyidir” dedi.
+hadis|Ömer b. Abdülazîz, Hz. Âişe'den aktardıklarının yazılmasını özellikle istedi.
+@ukeb
+halife|Babası vefat ederken “İki erkek ve iki kız kardeşin var” dedi. Hz. Âişe'nin tek kız kardeşi vardı; ikincisi henüz doğmamıştı.
+cemel|Eşi Talha'yı bu savaşta kaybetti. Ablası onu yanına aldı.
+@aisetalha
+hadis|Hz. Âişe'den öğrendiklerini nakletti. Rivayetleri güvenilir sayılır.
+*Hişâm'ın meclisi||Arap tarihi, şiir ve yıldızlar üzerine konuştu. “Yıldızları nereden biliyorsun?” diye sorulunca “Teyzem Âişe'den” dedi.
+@urve
+cemel|Yaşı küçük olduğu için orduya alınmadı.
+yedi|Yedi fakihten biriydi. Yazdığı kitapları bir gün yaktı, sonra “Keşke malımı verip geri alsam” diye üzüldü.
+hadis|Peygamberimizin savaşlarını anlatan ilk derli toplu yazılar ona aittir.
+*Kesilen ayak||Ayağı kesilirken bayıltılmak istemedi, zikretti. “Allah'ım, dört uzvumdan birini aldın, üçünü bıraktın” diye şükretti.
+@salim
+yedi|Çoğu listede yedi fakih arasında sayılır.
+hadis|Ömer b. Abdülazîz ondan dedesi Hz. Ömer'in yönetim mektuplarını istedi.
+*Yaşlının öpücüğü||Babası onu öper ve “Bir yaşlı, bir yaşlıyı öpüyor, şaşırmayın” derdi.
+@eban
+cemel|Hz. Âişe'nin yanında bulundu.
+yedi|Medine valisiyken şehrin âlimleriyle birlikte çalıştı.
+hadis|Peygamberimizin hayatına dair ilk yazılı notları tutanlardandı.
+@ebuselemea
+yedi|Bazı listelerde yedinci fakih olarak geçer.
+hadis|Hz. Âişe ve Ebû Hüreyre'den çok sayıda hadis aktardı. İbn Şihâb ez-Zührî onun öğrencisiydi.
+@harice
+yedi|Yedi fakihten biriydi. Miras paylaşımlarını ücretsiz yapar, belgeleri yazardı.
+@omeraziz
+yedi|Medine valisiyken on âlimi topladı: “Sizin görüşünüzü almadan karar vermek istemiyorum.”
+hadis|“Hadisleri arayıp yazın, ilmin kaybolmasından korkuyorum” diye mektup gönderdi.
+*Devletin mumu||Misafiri özel konulara geçince devletin mumunu söndürüp kendi mumunu yaktı.
+@museyyeb
+harre|Günlerce boş kalan Mescid-i Nebevî'den ayrılmadı, namaz vakitlerini orada tek başına bekledi.
+yedi|Yedi fakihin önde geleniydi.
+*Halifeye verilmeyen kız||Kızını halifenin oğluna vermedi. Eşi ölen yoksul öğrencisine verdi ve aynı akşam kendisi kapısına götürdü.
+@nafi
+hadis|Ömer b. Abdülazîz onu Mısır'a hadis öğretmeni gönderdi. Öğrencisi İmam Mâlik “Nâfi'den duyunca başkasını aramam” derdi.
+*Satılmayan yardımcı||İbn Ömer'e onun için binlerce dirhem teklif edildi. “Bu paranın beni baştan çıkarmasından korkarım” deyip onu serbest bıraktı.
+@zuhri
+yedi|Yedi fakihin çoğundan ders aldı.
+hadis|Hadisleri defterlere geçirdi: “Bizden önce kimse bu ilmi yazıya geçirmemişti.”
+*Kitaplara dalan eş||Evde kitaplarına gömülünce eşinin “Bu kitaplar bana üç kumadan ağır geliyor” dediği anlatılır.
+@basri
+osman|Çocukken Medine'deydi, halifenin evinin kuşatıldığı günleri gördü.
+tefsir|Basra'da vaazları kalabalıkları topladı. Haccâc'ın zulmünü yüzüne karşı eleştirdi.
+hadis|Halife Ömer b. Abdülazîz ona mektup yazıp öğüt istedi, kısa süre Basra kadılığı yaptı.
+@sirin
+tefsir|Hadisi hangi kişiden alındığına bakarak seçerdi.
+*Dökülen yağ||Aldığı yağda fare çıkınca “Baskı yerinde düşmüş olabilir” deyip hepsini döktü. Borcunu ödeyemediği için hapse girdi.
+@mucahid
+tefsir|Kur'an'ı baştan sona hocasına okudu, her âyette durup sordu.
+*Hocasına hizmet||İbn Ömer yaşlı olduğu hâlde onun atının üzengisini tutardı. Mücâhid bundan utanırdı.
+@ikrime
+tefsir|İbn Abbas ona “Git, insanlara fetva ver” diye izin verdi.
+*Kırk yıl öğrenmek||“Çarşıya çıkarım, bir söz duyarım, bana elli ilim kapısı açılır” derdi.
+@ata
+tefsir|Mekke'de hac sorularını cevaplayan baş âlimdi. İbn Abbas Mekkelilere “Atâ varken bana mı geliyorsunuz?” dedi.
+kufe|Ebû Hanîfe hacca geldiğinde derslerini dinledi.
+@cubeyr
+tefsir|İbn Abbas onu Kûfelilere öğretmen olarak önerdi.
+*Haccâc'ın önünde|713|“Seni nasıl öldüreyim?” sorusuna “Kendin için seç, bana ne yaparsan Allah sana onu yapar” dedi. Son duası, onun kimseye musallat olmamasıydı.
+@sabi
+kufe|Kûfe'nin en ünlü hadis âlimlerindendi. Genç Ebû Hanîfe'yi ilme yönlendirdi.
+*İmparatorun mektubu||Bizans imparatoru zekâsına hayran kaldı ve halifeye “Böyle bir adam varken başkasını nasıl başa geçirdiniz?” diye yazdı.
+@sureyh
+kufe|Yaklaşık altmış yıl Kûfe kadısıydı.
+*Halifenin zırhı||Hz. Ali kendi zırhını bir gayrimüslimde gördü. Şüreyh yeterli tanık olmadığı için halifenin aleyhine karar verdi. Adam bu adaleti görünce Müslüman oldu.
+@mesruk
+kadisiye|Kardeşleriyle katıldı. Üç kardeşi şehit oldu, kendisi kolundan yaralandı.
+siffin|İki ordunun arasına girip “Birbirinizi öldürmeyin” âyetini okuduğu anlatılır.
+kufe|İbn Mes'ûd'un ve Hz. Âişe'nin bilgisini Kûfe'ye taşıdı.
+@alkame
+siffin|Hz. Ali'nin yanında savaştı, kardeşi öldü.
+kufe|İbn Mes'ûd'un derslerine yıllarca devam etti. Hocası “Anam babam sana feda olsun, oku” diyerek Kur'an'ı ondan dinlerdi.
+*Şöhretten kaçması||“Mescidde otursan da sana sorsalar” dediler. “Arkamdan yürüyüp bu Alkame'dir demelerini istemem” dedi.
+@esved
+kufe|İbn Mes'ûd'dan fıkıh öğrendi. Kur'an'ı ramazanda iki gecede bir hatmettiği aktarılır.
+*Hz. Âişe'nin övgüsü||Hz. Âişe'yi sık sık ziyaret ederdi. O da “Irak'ta bana Esved'den değerli kimse yok” derdi.
+@nehai
+kufe|İbn Mes'ûd'un öğrencilerinden aldığı bilgiyi düzenledi. “Hadisi duyar, kullanılacak olanı alırım” derdi.
+*Gizli cenaze|714|Haccâc korkusuyla saklanırken vefat etti. Cenazesine çok az kişi katılabildi, gece gömüldü.
+@hammad
+kufe|Hocası Nehaî'nin yerine geçti. Kürsüsünü yokluğunda Ebû Hanîfe'ye emanet etti.
+*Düğmenin karşılığı||Eşeğinden düşünce düğmesi koptu. Diken terziye bir kese altın verdi, üstelik azlığı için özür diledi.
+@ebuhanife
+kufe|Hocası Hammâd'ın kürsüsüne geçti. Bir soruyu öğrencileriyle günlerce tartışır, sonra yazdırırdı.
+*Ayıplı kumaş||Ortağı, kusurlu kumaşı söylemeden sattı. Müşteriyi bulamayınca o malın bütün kazancını yoksullara verdi.
+*Kadılığı reddi|763 civarı|Halife Mansûr'a “Bu işe uygun değilim” dedi. “Yalan söylüyorsun” denince “Yalancıdan kadı olmaz” cevabını verdi. Hapse atıldı.
+@uveys
+siffin|Hz. Ali'nin safında şehit düştüğü aktarılır.
+*Hırka||Peygamberimizin hırkasını Hz. Ömer ve Hz. Ali'nin ona getirdiği anlatılır. İstanbul'daki Hırka-i Şerif Camii bu hatırayla anılır.
+*Annesine söz||Peygamberimizi görmeye geldi, evde bulamadı. Annesine hemen döneceğine söz verdiği için beklemeden geri döndüğü anlatılır.
+@necasi
+habes|Yere bir çizgi çizip “İsâ hakkında söylediğiniz bundan fazla değil” dedi. Mekkelilerin hediyelerini geri verdi.
+umre|Bir yıl önce Ümmü Habîbe'yi Peygamberimizle nikâhlamış, muhacirleri iki gemiyle Medine'ye göndermişti.
+*Gıyabî namaz|630|Peygamberimiz “Bugün iyi bir adam öldü, kardeşiniz Ashame için kalkın” dedi ve namazını kıldırdı.
+</script>
 <script id="bio" type="text/plain">
 p|Fil yılında, 571 dolaylarında Mekke'de doğdu. Babası Abdullah o doğmadan, annesi Âmine altı yaşındayken vefat etti. Önce dedesi Abdülmuttalib, sonra amcası Ebû Tâlib onu himaye etti. Dürüstlüğüyle “el-Emîn” diye tanındı. Yirmi beş yaşında Hz. Hatice ile evlendi. 610'da Hira'da ilk vahiy geldi. On üç yıl Mekke'de, bütün baskılara rağmen insanları tek Allah'a çağırdı. 622'de Medine'ye hicret etti; mescidi kurdu, muhacirle ensarı kardeş yaptı. Bedir, Uhud ve Hendek'ten sonra 630'da Mekke'yi neredeyse kan dökmeden fethetti ve düşmanlarını affetti. 632'de Vedâ haccında can, mal ve onur dokunulmazlığını ilan etti. Aynı yıl Medine'de vefat etti; kabri Mescid-i Nebevî'dedir.
 kasim|Resûlullah ile Hz. Hatice'nin ilk çocuğu olarak Mekke'de, peygamberlikten önce doğdu. Yürümeye başladığı çağda, yaygın rivayete göre iki yaşlarında vefat etti. Araplarda baba ilk oğlunun adıyla anıldığı için Resûlullah ömrü boyunca “Ebü'l-Kāsım” diye çağrıldı. Hayatı hakkında bunun dışında bilgi yoktur.
@@ -430,8 +1162,8 @@ necasi|“Necâşî” Habeş krallarının unvanıdır, onun adı Ashame'dir. �
 {
 const mq=matchMedia('(prefers-color-scheme:dark)'),th=()=>document.documentElement.dataset.theme=mq.matches?'dark':'light';th();mq.addEventListener('change',th);
 const SZ=[['b\\.','“oğlu” demek. “Abdullah b. Amr”, Amr\'ın oğlu Abdullah.','n'],['bint','“kızı” demek. “Esmâ bint Ebû Bekir”, Ebû Bekir\'in kızı Esmâ.','n'],['Ebû|Ebü','“babası” demek. Araplar kişiyi çoğu kez çocuğunun adıyla çağırır.','n'],['Ümmü','“annesi” demek. Araplar kişiyi çoğu kez çocuğunun adıyla çağırır.','n'],
-['hicret','Müslümanların baskıdan kurtulmak için göç etmesi. En ünlüsü 622\'de Mekke\'den Medine\'yedir.'],['muhacir','Mekke\'den göç eden Müslüman.'],['ensar','Göç edenlere yardım eden Medineli Müslümanlar.'],['hadis','Peygamberimizin sözü veya davranışını anlatan haber.'],['rivayet','Bir haberin kişiden kişiye aktarılması. “Rivayet edilir” sözü, bilginin kesin olmadığını gösterir.'],['fakih','İslâm hukukunu iyi bilen âlim.'],['fıkıh|fıkhı','İslâm\'ın ibadet ve hukuk kurallarını inceleyen ilim.'],['mushaf','Kur\'an\'ın kitap hâline getirilmiş yazılı nüshası.'],['biat','Bir öndere bağlılık sözü vermek.'],['künye','Kişinin çocuğunun adıyla anılması, “falanın babası” gibi.'],['seriyye','Peygamberimizin kendisi katılmadan gönderdiği askerî birlik.'],['Suffe','Mescid-i Nebevî\'nin yanında yoksul öğrencilerin kaldığı okul.'],['azatlı','Kölelikten özgürlüğüne kavuşturulan kişi.'],['azat','Köleyi özgürlüğüne kavuşturmak.'],['Akabe','Medinelilerin hicretten önce Peygamberimize bağlılık sözü verdiği yer.'],['mersiye','Ölen birinin arkasından söylenen ağıt şiiri.'],['ictihad','Bir âlimin, Kur\'an ve sünnete dayanarak kendi çabasıyla hüküm çıkarması.'],['kadı','Hâkim.'],['İfk','Hz. Âişe\'ye atılan iftira olayı.'],['Câhiliye','İslâm\'dan önceki dönem.'],['halife','Peygamberimizden sonra Müslümanları yöneten kişi.'],['tefsir','Kur\'an\'ın açıklanması.'],['Hâricî','Hz. Ali\'den ayrılıp ona karşı çıkan grup.'],['Ehl-i beyt','Peygamberimizin ailesi.'],['fetva','Dinî bir soruya âlimin verdiği cevap.'],['mehir|mehrini','Evlenirken erkeğin kadına verdiği mal veya para.'],['terki','Binek hayvanında, sürenin arkasındaki yer.'],['eman','Birine güvence vermek, koruma altına almak.'],['veliaht','Yöneticinin yerine geçecek kişi.'],['Sevr','Hicrette Peygamberimizle Hz. Ebû Bekir\'in saklandığı mağara.']];
-const soz=(n,t)=>SZ.filter(([k,,y])=>new RegExp(`(^|[^\\p{L}])(${k})${y?'(?!\\p{L})':''}`,y?'u':'iu').test(y?n:t)).slice(0,7).map(([k,a])=>`<p><b>${k.replace('\\','').split('|')[0]}:</b> ${a}</p>`).join('');
+['hicret','Müslümanların baskıdan kurtulmak için göç etmesi. En ünlüsü 622\'de Mekke\'den Medine\'yedir.'],['muhacir','Mekke\'den göç eden Müslüman.'],['ensar','Göç edenlere yardım eden Medineli Müslümanlar.'],['hadis','Peygamberimizin sözü veya davranışını anlatan haber.'],['rivayet','Bir haberin kişiden kişiye aktarılması. “Rivayet edilir” sözü, bilginin kesin olmadığını gösterir.'],['fakih','İslâm hukukunu iyi bilen âlim.'],['fıkıh|fıkhı','İslâm\'ın ibadet ve hukuk kurallarını inceleyen ilim.'],['mushaf','Kur\'an\'ın kitap hâline getirilmiş yazılı nüshası.'],['biat','Bir öndere bağlılık sözü vermek.'],['künye','Kişinin çocuğunun adıyla anılması, “falanın babası” gibi.'],['seriyye','Peygamberimizin kendisi katılmadan gönderdiği askerî birlik.'],['Suffe','Mescid-i Nebevî\'nin yanında yoksul öğrencilerin kaldığı okul.'],['azatlı','Kölelikten özgürlüğüne kavuşturulan kişi.'],['azat','Köleyi özgürlüğüne kavuşturmak.'],['Akabe','Medinelilerin hicretten önce Peygamberimize bağlılık sözü verdiği yer.'],['mersiye','Ölen birinin arkasından söylenen ağıt şiiri.'],['ictihad','Bir âlimin, Kur\'an ve sünnete dayanarak kendi çabasıyla hüküm çıkarması.'],['kadı','Hâkim.'],['İfk','Hz. Âişe\'ye atılan iftira olayı.'],['Câhiliye','İslâm\'dan önceki dönem.'],['halife','Peygamberimizden sonra Müslümanları yöneten kişi.'],['tefsir','Kur\'an\'ın açıklanması.'],['Hâricî','Hz. Ali\'den ayrılıp ona karşı çıkan grup.'],['Ehl-i beyt','Peygamberimizin ailesi.'],['fetva','Dinî bir soruya âlimin verdiği cevap.'],['mehir|mehrini','Evlenirken erkeğin kadına verdiği mal veya para.'],['terki','Binek hayvanında, sürenin arkasındaki yer.'],['eman','Birine güvence vermek, koruma altına almak.'],['veliaht','Yöneticinin yerine geçecek kişi.'],['münafık','İnanmadığı hâlde Müslüman gibi görünen kişi.'],['sancak|sancağı','Savaşta birliğin taşıdığı bayrak.'],['misvak','Diş temizliğinde kullanılan ağaç dalı.'],['ihram','Hac ve umre için girilen özel hâl ve kıyafet.'],['havârî|havârisi','En yakın yardımcı.'],['müşrik','Allah\'a ortak koşan, putlara tapan kişi.'],['Sevr','Hicrette Peygamberimizle Hz. Ebû Bekir\'in saklandığı mağara.']];
+const soz=(n,t)=>SZ.filter(([k,,y])=>new RegExp(`(^|[^\\p{L}])(${k})${y?'(?!\\p{L})':''}`,y?'u':'iu').test(y?n:t)).slice(0,9).map(([k,a])=>`<p><b>${k.replace('\\','').split('|')[0]}:</b> ${a}</p>`).join('');
 const $=i=>document.getElementById(i),P={},R=[];let ring=0;
 const TAB={};
 for(const l of $('data').textContent.trim().split('\n')){if(l[0]=='#'){ring=+l[1];continue}
@@ -481,33 +1213,53 @@ const C={k:'#ffffff',e:'#ff9a86',u:'#ffd9f0',s:'#8fe9ff',h:'#b9f3a8'},on={k:1,e:
 const path=([a,b])=>{const p=P[a],q=P[b],f=a=='p'||b=='p'?1:.82;return`M${p.X.toFixed()} ${p.Y.toFixed()}Q${((p.X+q.X)/2*f).toFixed()} ${((p.Y+q.Y)/2*f).toFixed()} ${q.X.toFixed()} ${q.Y.toFixed()}`};
 const wrap=n=>{if(n.length<15)return[n];const w=n.split(' ');let best=[n],m=99;for(let i=1;i<w.length;i++){const z=[w.slice(0,i).join(' '),w.slice(i).join(' ')],v=Math.max(z[0].length,z[1].length);if(v<m){m=v;best=z}}return best};
 const star=[...Array(32)].map((_,i)=>{const r=i%2?104:122,a=i/32*T;return(Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1)}).join(' ');
-$('world').innerHTML=rad.slice(1).reverse().map((r,i)=>`<circle r="${r+70}" fill="${i%2?'#0a5660':'#0c626c'}"/>`).join('')+'<g id="e0"></g><g id="e1"></g>'+rad.slice(1).map((r,i)=>`<text class="rn" y="${-r-46-(i?6:0)}">${RN[i+1]}</text><text class="rn" y="${r+60}">${RN[i+1]}</text>`).join('')+`<g class="n c" data-i="p" tabindex="0" role="button" aria-label="Hz. Muhammed"><polygon points="${star}" fill="#fff"/><polygon points="${star}" fill="none" stroke="#c8351f" stroke-width="3" transform="scale(.9)"/><text y="6" class="ar">محمد</text><text y="40">Hz. Muhammed</text><text y="62">(s.a.v.)</text></g>`+byR.flat().map(p=>{const w=wrap(p.n),W=Math.max(74,Math.max(...w.map(s=>s.length))*10+18);return`<g class="n" data-i="${p.id}" tabindex="0" role="button" aria-label="${p.n}" transform="translate(${p.X.toFixed()} ${p.Y.toFixed()})"><rect x="${-W/2}" y="${w.length>1?-25:-18}" width="${W}" height="${w.length>1?50:36}" rx="8"/>${w.map((s,j)=>`<text y="${w.length>1?-4+j*19:6}">${s}</text>`).join('')}</g>`}).join('');
+$('world').innerHTML=rad.slice(1).reverse().map((r,i)=>`<circle r="${r+70}" fill="${i%2?'#0a5660':'#0c626c'}"/>`).join('')+'<g id="e0"></g><g id="e1"></g>'+rad.slice(1).map((r,i)=>`<text class="rn" y="${-r-46-(i?6:0)}">${RN[i+1]}</text><text class="rn" y="${r+60}">${RN[i+1]}</text>`).join('')+`<g class="n c" data-i="p" tabindex="0" role="button" aria-label="Hz. Muhammed"><polygon points="${star}" fill="#fff"/><polygon points="${star}" fill="none" stroke="#c8351f" stroke-width="3" transform="scale(.9)"/><text y="6" class="ar">محمد</text><text y="40">Hz. Muhammed</text><text y="62">(s.a.v.)</text><g class="tk" transform="translate(80 -84) scale(1.3)"><circle r="11" fill="#1b8a43" stroke="#fff" stroke-width="2.5"/><path d="M-5 .5l3.4 3.4L5-3.4" fill="none" stroke="#fff" stroke-width="2.4"/></g></g>`+byR.flat().map(p=>{const w=wrap(p.n),W=Math.max(74,Math.max(...w.map(s=>s.length))*10+18);return`<g class="n" data-i="${p.id}" tabindex="0" role="button" aria-label="${p.n}" transform="translate(${p.X.toFixed()} ${p.Y.toFixed()})"><rect x="${-W/2}" y="${w.length>1?-25:-18}" width="${W}" height="${w.length>1?50:36}" rx="8"/>${w.map((s,j)=>`<text y="${w.length>1?-4+j*19:6}">${s}</text>`).join('')}<g class="tk" transform="translate(${W/2-2} ${w.length>1?-23:-16})"><circle r="11" fill="#1b8a43" stroke="#fff" stroke-width="2.5"/><path d="M-5 .5l3.4 3.4L5-3.4" fill="none" stroke="#fff" stroke-width="2.4"/></g></g>`}).join('');
 
 const B={};$('bio').textContent.trim().split('\n').forEach(l=>{const i=l.indexOf('|');B[l.slice(0,i)]=l.slice(i+1)});
+const W=$('world');
+const O=$('olay').textContent.trim().split('\n').map((l,i)=>{const[k,y,n,t]=l.split('|');return{k,y,n,t,i,w:[]}}),OK={};O.forEach(o=>OK[o.k]=o);
+const L1={};{let c;$('rol').textContent.trim().split('\n').forEach(l=>{if(l[0]=='@')return L1[c=l.slice(1)]=[];if(l[0]=='*'){const[n,y,t]=l.slice(1).split('|');L1[c].push({n,y,t})}else{const[k,t]=l.split('|');L1[c].push({o:OK[k],t});OK[k].w.push([c,t])}})}
+const yr=x=>x.o?+x.o.y.slice(0,3):x.y?+x.y.slice(0,3):9999;for(const i in L1)L1[i].sort((a,b)=>yr(a)-yr(b)||(a.o?a.o.i:0)-(b.o?b.o.i:0));
+// okunanlar, favoriler ve en iyi puan bu cihazda saklanır
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put1=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const RD=new Set((get('okunan')||[]).filter(i=>P[i])),FV=new Set((get('favori')||[]).filter(i=>P[i]));
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2200)};
+const ticks=()=>{W.querySelectorAll('.n').forEach(n=>n.classList.toggle('ok',RD.has(n.dataset.i)));$('cnt').textContent=`${RD.size} / ${R.length} okundu`;$('bar').style.width=RD.size/R.length*100+'%';$('stat').textContent=`${R.length} kişiden ${RD.size} tanesini okudun, ${FV.size} favorin var.`};
+const mark=(i,v)=>{v?RD.add(i):RD.delete(i);put1('okunan',[...RD]);ticks();draw();const b=$('rd');if(b&&one==i){b.setAttribute('aria-pressed',v);b.textContent=v?'✓ Okundu':'Okudum olarak işaretle'}};
 let cur='p',tab='map',one=null;const hist=[];
 const dash=t=>t=='u'||t=='s'?'stroke-dasharray="7 5"':'';
 function lines(){$('e0').innerHTML=E.filter(e=>on[e[2]]).map(e=>`<path d="${path(e)}" fill="none" stroke="${C[e[2]]}" ${dash(e[2])} stroke-width="2" opacity="${cur=='p'?.3:.1}"/>`).join('');
  $('e1').innerHTML=E.filter(e=>on[e[2]]&&(e[0]==cur||e[1]==cur)).map(e=>`<path d="${path(e)}" fill="none" stroke="${C[e[2]]}" ${dash(e[2])} stroke-width="5"/>`).join('')}
 const G={1:'Anne ve babası',2:'Eşi',3:'Atlastaki çocukları',4:'Kardeşleri',5:'Üvey, evlatlık ve süt bağları',6:'Diğer yakın akrabaları',7:'Kuzenleri',8:'Hocası, öğrencisi veya kardeş ilan edildiği kişi'};
 const pg=p=>{const K=kin(p.id),raw=[p.f,p.m].filter(v=>v[0]=='~'&&v.length>1),L=R.filter(x=>x.r==p.r),i=L.indexOf(p),a=L[i-1],z=L[i+1];
- let h=`<h1>${p.n}</h1><p class="rel">${p.rel}</p><p class="lead">${p.t}</p><h2>Hayatı</h2><p class="life">${B[p.id]}</p><p><b>Vefatı:</b> ${p.d}</p><h2>Çocukları</h2><div class="kid"><b>${p.c}</b>${p.k?`<div>${p.k}</div>`:''}</div><h2>Akrabalık bağları</h2>`;
+ let h=`<h1>${p.n}</h1><p class="rel">${p.rel}</p><p class="lead">${p.t}</p><div class="acts"><button id="rd" aria-pressed="${RD.has(p.id)}">${RD.has(p.id)?'✓ Okundu':'Okudum olarak işaretle'}</button><button id="fv" aria-pressed="${FV.has(p.id)}">${FV.has(p.id)?'★ Favorilerimde':'☆ Favorilere ekle'}</button></div><h2>Hayatı</h2><p class="life">${B[p.id]}</p><p><b>Vefatı:</b> ${p.d}</p><h2>Siyerden olaylar</h2>${L1[p.id].map(x=>`<div class="ev"><time>${x.o?x.o.y:x.y||'Tarihi belli değil'}</time><h3>${x.o?`<button data-one="o:${x.o.k}">${x.o.n}</button>`:x.n}</h3><p>${x.t}</p></div>`).join('')}<i id="son"></i><h2>Çocukları</h2><div class="kid"><b>${p.c}</b>${p.k?`<div>${p.k}</div>`:''}</div><h2>Akrabalık bağları</h2>`;
  let any=0;for(const g in G){const S=K.filter(k=>k.g==g),ex=g==1?raw.map(v=>`<span>${v.slice(1)}<small>${v==p.f?'babası':'annesi'}</small></span>`).join(''):'';if(S.length||ex){any=1;h+=`<h3>${G[g]}</h3><div class="kin">${ex}${S.map(k=>k.b.h?`<span>${k.b.n}<small>${k.l}</small></span>`:`<button data-one="${k.b.id}">${k.b.n}<small>${k.l}</small></button>`).join('')}</div>`}}
  if(!any)h+='<p>Bu atlasta yer alan başka biriyle kayıtlı bir akrabalığı yok.</p>';
- const w=soz(p.n,p.rel+' '+p.t+' '+B[p.id]);if(w)h+=`<h2>Kelimelerin anlamı</h2><div class="soz">${w}</div>`;
+ const w=soz(p.n,p.rel+' '+p.t+' '+B[p.id]+' '+L1[p.id].map(x=>x.t).join(' '));if(w)h+=`<h2>Kelimelerin anlamı</h2><div class="soz">${w}</div>`;
+ const nu=R.find((x,j)=>j>R.indexOf(p)&&!RD.has(x.id)&&x!=p)||R.find(x=>!RD.has(x.id)&&x!=p);if(nu)h+=`<p style="margin-top:28px"><button class="go" data-nx="${nu.id}">Sıradaki okunmamış: ${nu.n}</button></p>`;
  if(a||z)h+=`<div class="pn">${a?`<button data-nx="${a.id}"><small>‹ Önceki</small>${a.n}</button>`:''}${z?`<button data-nx="${z.id}"><small>Sonraki ›</small>${z.n}</button>`:''}</div>`;return h};
-const svg=$('svg'),W=$('world');let v={x:0,y:0,s:1};
+const epg=o=>{const a=O[o.i-1],z=O[o.i+1],w=soz('',o.t+' '+o.w.map(x=>x[1]).join(' '));
+ return`<p class="rel">${o.y}</p><h1>${o.n}</h1><p class="life">${o.t}</p>${o.w.length?`<h2>Bu olayda kim ne yaşadı?</h2>${o.w.map(([i,t])=>`<div class="who"><button data-one="${i}">${P[i].n}</button><p>${t}</p></div>`).join('')}`:''}${w?`<h2>Kelimelerin anlamı</h2><div class="soz">${w}</div>`:''}<div class="pn">${a?`<button data-nx="o:${a.k}"><small>‹ Önceki olay</small>${a.n}</button>`:''}${z?`<button data-nx="o:${z.k}"><small>Sonraki olay ›</small>${z.n}</button>`:''}</div>`};
+const svg=$('svg');let v={x:0,y:0,s:1};
 const put=()=>W.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.s})`),box=()=>svg.getBoundingClientRect();
 const fit=r=>{const b=box();v.s=Math.min(b.width,b.height)/2/r;v.x=b.width/2;v.y=b.height/2;put()};
 const zoom=(f,cx,cy)=>{const s=Math.min(2.5,Math.max(.1,v.s*f));v.x=cx-(cx-v.x)*s/v.s;v.y=cy-(cy-v.y)*s/v.s;v.s=s;put()};
 function pick(i,move){cur=i;const p=P[i],K=new Set(kin(i).map(k=>k.b.id));W.classList.toggle('dim',i!='p');W.querySelectorAll('.n').forEach(n=>{const d=n.dataset.i;n.classList.toggle('on',d==i&&i!='p');n.classList.toggle('k',i!='p'&&K.has(d)&&d!='p')});lines();
  $('sheet').innerHTML=`<h2>${p.n}</h2><p class="rel">${p.rel}</p><p>${p.t}</p><div class="row"><button class="go" data-one="${i}">Hayatını oku</button></div>`;$('sheet').scrollTop=0;
  if(move){const b=box();v.s=Math.max(v.s,.7);v.x=b.width/2-p.X*v.s;v.y=b.height/2-p.Y*v.s;put()}}
-const views=['map','list','han','src','one'];
+function pickE(k){const o=OK[k],K=new Set(o.w.map(x=>x[0]));cur='p';W.classList.add('dim');W.querySelectorAll('.n').forEach(n=>{n.classList.remove('on');n.classList.toggle('k',K.has(n.dataset.i)&&n.dataset.i!='p')});$('e0').innerHTML=$('e1').innerHTML='';
+ $('sheet').innerHTML=`<h2>${o.n}</h2><p class="rel">${o.y}</p><p>Bu olayda anlatılan ${o.w.length} kişi haritada açık renkle görünüyor.</p><div class="row"><button class="go" data-one="o:${k}">Olayı oku</button></div>`;fit(1260)}
+const views=['map','list','olay','quiz','more','han','src','one'];
 function view(n){views.forEach(x=>$('v-'+x).hidden=x!=n);document.querySelectorAll('#nav button').forEach(b=>b.dataset.v==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-function go(n){tab=n;one=null;hist.length=0;view(n)}
-function open1(i,rep){if(!rep)hist.push(one?[one,$('v-one').scrollTop]:null);one=i;view('one');$('body').innerHTML=pg(P[i]);$('v-one').scrollTop=0}
-function back(){if(!one){if(tab!='map'){go('map');return true}return false}
- const h=hist.pop();if(h){one=h[0];$('body').innerHTML=pg(P[one]);$('v-one').scrollTop=h[1]}else{one=null;view(tab)}return true}
+let sub=null,t0=0,sonGor=false,tm;
+function go(n){tab=n;one=null;sub=null;hist.length=0;view(n);if(n=='quiz'&&!qz)start()}
+// kişi sayfasında olayların sonuna gelince ve en az 4 saniye kalınca okundu say
+const auto=()=>{clearTimeout(tm);const i=one;if(!i||i[1]==':'||RD.has(i)||!sonGor)return;tm=setTimeout(()=>{if(one==i&&!RD.has(i)){mark(i,true);toast('Okundu olarak işaretlendi')}},Math.max(0,4000-(Date.now()-t0)))};
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){sonGor=true;auto()}},{root:$('v-one')});
+function show1(top){$('body').innerHTML=one[1]==':'?epg(OK[one.slice(2)]):pg(P[one]);$('v-one').scrollTop=top;t0=Date.now();sonGor=false;clearTimeout(tm);io.disconnect();if($('son'))io.observe($('son'))}
+function open1(i,rep){if(!rep)hist.push(one?[one,$('v-one').scrollTop]:null);one=i;view('one');show1(0)}
+function back(){if(!one){if(sub){sub=null;view(tab);return true}if(tab!='map'){go('map');return true}return false}
+ const h=hist.pop();if(h){one=h[0];show1(h[1])}else{one=null;clearTimeout(tm);view(sub||tab)}return true}
 window.appBack=back;
 const pt=new Map;let moved=0,down=null;
 svg.addEventListener('pointerdown',e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1){moved=0;down=e.target.closest('.n')}else moved=99;svg.setPointerCapture(e.pointerId)});
@@ -522,15 +1274,28 @@ $('zi').onclick=()=>zoom(1.4,box().width/2,box().height/2);$('zo').onclick=()=>z
 $('ties').innerHTML=[['k','Kan bağı'],['e','Evlilik'],['u','Üvey, evlatlık'],['s','Süt bağı'],['h','Hoca, öğrenci, kardeşlik']].map(([t,n])=>`<button data-t="${t}" aria-pressed="true" style="--c:${C[t]};--s:${t=='u'||t=='s'?'dashed':'solid'}">${n}</button>`).join('');
 $('ties').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;on[t]^=1;b.setAttribute('aria-pressed',!!on[t]);lines()};
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
-$('back').onclick=back;$('show').onclick=()=>{const i=one;go('map');pick(i,1)};
+$('back').onclick=back;$('show').onclick=()=>{const i=one;go('map');i[1]==':'?pickE(i.slice(2)):pick(i,1)};
+$('body').addEventListener('click',e=>{const b=e.target.closest('#rd,#fv');if(!b)return;if(b.id=='rd'){clearTimeout(tm);sonGor=false;io.disconnect();mark(one,!RD.has(one))}else{const f=!FV.has(one);f?FV.add(one):FV.delete(one);put1('favori',[...FV]);b.setAttribute('aria-pressed',f);b.textContent=f?'★ Favorilerimde':'☆ Favorilere ekle';ticks();draw()}});
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{sub=b.dataset.sub;view(sub)});document.querySelectorAll('[data-up]').forEach(b=>b.onclick=back);
+let sure=0;$('reset').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();$('reset').textContent='Emin misin? Silmek için tekrar dokun';setTimeout(()=>$('reset').textContent='Okuma işaretlerini sil',4000);return}sure=0;RD.clear();put1('okunan',[]);ticks();draw();$('reset').textContent='Okuma işaretlerini sil';toast('Okuma işaretleri silindi')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-one]'),n=e.target.closest('[data-nx]');if(b)open1(b.dataset.one);else if(n)open1(n.dataset.nx,1)});
 const nz=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f'’ʿ.]/g,'').replace(/ı/g,'i');
-const draw=()=>{const q=nz($('q').value.trim()),it=p=>`<button class="it" data-one="${p.id}">${p.n}<small>${p.rel}</small></button>`;
- if(q){const L=R.filter(p=>nz(p.n).includes(q));$('list').innerHTML=L.map(it).join('')||'<p style="padding:10px 18px">Bu isim atlasta yok.</p>'}
- else $('list').innerHTML=it(P.p)+[1,2,3,4,5,6,7,8].map(r=>`<h2>${RN[r]}</h2>`+R.filter(p=>p.r==r).map(it).join('')).join('')};
-$('q').oninput=draw;draw();
+let flt='a';const draw=()=>{const q=nz($('q').value.trim()),it=p=>`<button class="it${RD.has(p.id)?' rd':''}" data-one="${p.id}"${RD.has(p.id)?` aria-label="${p.n}, okundu"`:''}>${FV.has(p.id)?'★ ':''}${p.n}<small>${p.rel}</small></button>`,okf=p=>flt=='a'||(flt=='f'?FV.has(p.id):RD.has(p.id)==(flt=='r'));
+ const S=R.filter(p=>okf(p)&&(!q||nz(p.n).includes(q))),none={a:'Bu isim atlasta yok.',n:q?'Okumadıkların arasında bu isim yok.':'Hepsini okudun, tebrikler!',r:q?'Okudukların arasında bu isim yok.':'Henüz okuduğun kişi yok. Bir ismin sayfasını sonuna kadar oku.',f:q?'Favorilerinde bu isim yok.':'Henüz favorin yok. Kişi sayfasındaki yıldıza dokun.'}[flt];
+ $('list').innerHTML=!S.length?`<p style="padding:14px 18px">${none}</p>`:q?S.map(it).join(''):[0,1,2,3,4,5,6,7,8].map(r=>{const L=S.filter(p=>p.r==r);return L.length?(r?`<h2>${RN[r]}</h2>`:'')+L.map(it).join(''):''}).join('')};
+$('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;$('flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()};
+$('q').oninput=draw;draw();ticks();
+$('olist').innerHTML=O.map(o=>`<button class="oy" data-one="o:${o.k}"><b>${o.y}</b><span>${o.n}<small>${o.w.length} kişi</small></span></button>`).join('');
+// Ben kimim? Yalnız tek kişiyi anlatan ipuçları sorulur.
+const QI='rukiyye fatima hatice aise hafsa zhuzeyme useleme zcahs cuveyriye safiyyeh uhabibe mariye hasan huseyin zali umame ebulas omerseleme zeyd usame ummueymen hamza abbas safiyyeam ibnabbas cafer uhani eumeys umhamza halime seyma ebubekir omer osman ali esma abdeb zhattab fhattab atike zubeyr talha sad ebuubeyde ibnmesud bilal sumeyye ammar musab omazun halid amr abdamr muaviye ebuzer selman ebuhureyre suheyb mektum huzeyfe ebueyyub sadmuaz ummusuleym enes ebutalha ummuharam muaz zsabit nesibe hanzala sadrebi esmayezid zeynelabidin omeraziz zuhri sureyh sabi hammad ebuhanife uveys necasi'.split(' ');let qz=null;const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){qz={q:mix([...QI]).slice(0,10),n:0,s:0};ask()}
+function ask(){const Q=qz,i=Q.q[Q.n];if(!i){const b=Math.max(get('puan')||0,Q.s);put1('puan',b);$('quiz').innerHTML=`<h1>Bitti: ${Q.s} / 10</h1><p>En iyi sonucun: ${b} / 10</p><p><button class="go" id="again">Yeniden oyna</button></p>`;$('again').onclick=start;return}
+ const p=P[i],o=mix([p,...mix(QI.filter(x=>x!=i&&P[x].x==p.x)).slice(0,3).map(x=>P[x])]);
+ $('quiz').innerHTML=`<h1>Ben kimim?</h1><p>Soru ${Q.n+1} / 10, doğru: ${Q.s}</p><p class="q">${p.t}</p>${o.map(x=>`<button class="opt" data-a="${x.id}">${x.n}</button>`).join('')}<div id="res" aria-live="polite"></div>`;$('v-quiz').scrollTop=0}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(e.target.id=='nxt'){qz.n++;ask();return}if(!b||qz.done==qz.n+1)return;qz.done=qz.n+1;const i=qz.q[qz.n],ok=b.dataset.a==i;if(ok)qz.s++;$('quiz').querySelectorAll('.opt').forEach(x=>{if(x.dataset.a==i)x.classList.add('d')});if(!ok)b.classList.add('y');
+ $('res').innerHTML=`<p><b>${ok?'Doğru!':'Yanlış. Doğru cevap: '+P[i].n}</b></p><div class="row"><button class="go" id="nxt">${qz.n==9?'Sonucu gör':'Sonraki soru'}</button><button class="go two" data-one="${i}">Hayatını oku</button></div>`;$('nxt').scrollIntoView({block:'nearest'})});
 $('chain').innerHTML=[['p','Resûlullah (s.a.v.)','Kaynak'],['ibnmesud',"Abdullah b. Mes'ûd",'Kûfe’nin sahâbî hocası'],['alkame','Alkame b. Kays','Esved ve Mesrûk ile birlikte'],['nehai','İbrâhim en-Nehaî','Rey ekolünün imamı'],['hammad','Hammâd','Ebû Hanîfe’nin on sekiz yıllık hocası'],['ebuhanife','Ebû Hanîfe','Mezhebin imamı']].map(([i,n,d])=>`<button data-one="${i}"><b>${n}</b><small>${d}</small></button>`).join('');
-go('map');pick('p');fit(265);
+go('map');pick('p');fit(265);ticks();
 let bb=box();const ro=new ResizeObserver(()=>{const b=box();if(!b.width)return;if(!bb.width){bb=b;return fit(265)}v.x+=(b.width-bb.width)/2;v.y+=(b.height-bb.height)/2;bb=b;put()});ro.observe($('stage'));
 // iPhone'da kurulum ipucu, geri hareketi ve internetsiz kullanım
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
