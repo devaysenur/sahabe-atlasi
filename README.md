@@ -45,17 +45,30 @@ Yeni sürüm çıkınca eskisini silmeden yeni APK'yı üzerine kur.
 - iPhone, uzun süre açılmayan uygulamanın kayıtlı kopyasını silebilir. O zaman internet açıkken bir kez açmak yeterlidir.
 - Denemek için telefonu uçak moduna alıp uygulamayı aç.
 
+## 2.0 sürümünde neler yeni?
+
+- **Siyer olayları:** Her kişinin sayfasında yaşadığı olaylar anlatılır. **Olaylar** bölümünde 41 olay sırayla yer alır.
+- **Yeşil tik:** Bir kişinin sayfasında olayların sonuna gelince haritada ve listede üstüne yeşil tik konur. Tik, “Okudum” düğmesiyle elle de konup kaldırılabilir.
+- **Okuma sayacı:** Kaç kişiyi okuduğunuzu ve sıradaki okunmamış kişiyi gösterir.
+- **Favoriler:** Yıldızlanan kişiler ayrı listede görünür.
+- **“Ben kimim?”:** On soruluk ipucu yarışması.
+
+Tikler ve favoriler yalnızca kullandığınız cihazda saklanır. Uygulama silinirse onlar da silinir.
+
 ## Neler var?
 
 - Akrabalık haritası: kan bağı, evlilik, süt bağı, üvey ve evlatlık ilişkileri
 - Her kişi için hayatı, çocukları, vefatı ve akrabaları
+- 41 siyer olayı ve bu olaylarda kimin ne yaşadığı
+- Okunan kişilerin üstünde yeşil tik, okuma sayacı ve favoriler
+- “Ben kimim?” yarışması
 - Zor kelimelerin kısa açıklamaları
 - Hanefî fıkhının hoca zinciri
 - Kullanıcıdan bilgi istemez
 
 ## Bilgilerin doğruluğu
 
-Aile bilgilerinin bir kısmı TDV İslâm Ansiklopedisi ile karşılaştırıldı. Hayat hikâyelerinin çoğu genel siyer bilgisinden derlendi ve tek tek doğrulanmadı. Derste kullanmadan veya yayımlamadan önce asıl kaynağa bakın ve bir hocaya danışın.
+Aile bilgilerinin bir kısmı TDV İslâm Ansiklopedisi ile karşılaştırıldı. Hayat hikâyelerinin ve siyer olaylarının çoğu genel siyer bilgisinden derlendi ve tek tek doğrulanmadı. Derste kullanmadan veya yayımlamadan önce asıl kaynağa bakın ve bir hocaya danışın.
 
 Yanlış gördüğünüz bilgiyi **Issues** sekmesinden yazabilirsiniz.
 
