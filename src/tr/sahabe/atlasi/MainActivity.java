@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFF0A5660);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true); // sayfa kendi paketimizden gelir
+        s.setDomStorageEnabled(true); // okunanlar ve favoriler cihazda saklanır
         web.setWebViewClient(new WebViewClient() {
             @Override
             @SuppressWarnings("deprecation")
