@@ -45,6 +45,10 @@ Yeni sürüm çıkınca eskisini silmeden yeni APK'yı üzerine kur.
 - iPhone, uzun süre açılmayan uygulamanın kayıtlı kopyasını silebilir. O zaman internet açıkken bir kez açmak yeterlidir.
 - Denemek için telefonu uçak moduna alıp uygulamayı aç.
 
+## 2.1 sürümünde neler yeni?
+
+- **Tikleri kaldırma:** İsimler sayfasındaki **Okuduklarım** bölümünden tikler seçilerek ya da toplu hâlde kaldırılabilir. Yanlışlıkla kaldırılırsa “Geri al” düğmesi çıkar.
+
 ## 2.0 sürümünde neler yeni?
 
 - **Siyer olayları:** Her kişinin sayfasında yaşadığı olaylar anlatılır. **Olaylar** bölümünde 41 olay sırayla yer alır.
