@@ -6,19 +6,44 @@ Peygamberimizi (s.a.v.) merkeze alan, sahabe ve tâbiîn neslinden 161 kişinin 
 
 ![Uygulamadan ekran görüntüleri](ekran.png)
 
-## iPhone ve bilgisayar
+## Hangisini açmalıyım?
 
-**[Uygulamayı aç](https://devaysenur.github.io/sahabe-atlasi/)**
+| Cihaz | Ne yapmalı? |
+|---|---|
+| iPhone, iPad | [Bağlantıyı aç](https://devaysenur.github.io/sahabe-atlasi/), ana ekrana ekle |
+| Android | [APK'yı indir](../../releases/latest) ve kur, ya da [bağlantıyı aç](https://devaysenur.github.io/sahabe-atlasi/) |
+| Bilgisayar | [Bağlantıyı aç](https://devaysenur.github.io/sahabe-atlasi/) |
 
-iPhone'da uygulama gibi kullanmak için sayfayı Safari'de aç, **Paylaş** düğmesine, sonra **Ana Ekrana Ekle**'ye dokun. İlk açılıştan sonra internetsiz de çalışır.
+## iPhone'a ekleme
 
-## Android
+1. [Bağlantıyı](https://devaysenur.github.io/sahabe-atlasi/) **Safari**'de aç.
+2. **Paylaş** düğmesine dokun.
+3. **Ana Ekrana Ekle**'yi seç.
+4. İnternet açıkken ana ekrandaki simgeden bir kez aç ve birkaç saniye bekle. Böylece uygulama internetsiz kullanım için telefona kaydedilir.
+
+Bu bir App Store uygulaması değildir, ana ekrana eklenen bir web uygulamasıdır.
+
+## Android'e kurma
 
 1. [Son sürüm sayfasını](../../releases/latest) aç.
 2. **Assets** altındaki `Sahabe-Atlasi.apk` dosyasına dokun.
 3. İnen dosyayı aç. Telefon izin isterse “bu kaynaktan yüklemeye izin ver” seçeneğini aç.
 
-Android 7 veya üstü gerekir. Uygulama Google Play'den gelmediği için telefon uyarı gösterebilir. Kurmak istemezsen yukarıdaki bağlantı Android'de de çalışır.
+Android 7 veya üstü gerekir. Uygulama Google Play'den gelmediği için telefon uyarı gösterebilir. APK'yı yalnızca bu sayfadan indir.
+
+Yeni sürüm çıkınca eskisini silmeden yeni APK'yı üzerine kur.
+
+## İnternetsiz kullanım
+
+| Sürüm | İlk açılış | Sonraki açılışlar |
+|---|---|---|
+| Android (APK) | İnternet gerekmez | İnternet gerekmez |
+| iPhone ve bilgisayar | İnternet gerekir | İnternetsiz açılır |
+
+- Harita, hayat hikâyeleri ve arama internetsiz çalışır.
+- “Hakkında” sayfasındaki kaynak bağlantıları internet ister.
+- iPhone, uzun süre açılmayan uygulamanın kayıtlı kopyasını silebilir. O zaman internet açıkken bir kez açmak yeterlidir.
+- Denemek için telefonu uçak moduna alıp uygulamayı aç.
 
 ## Neler var?
 
@@ -26,7 +51,7 @@ Android 7 veya üstü gerekir. Uygulama Google Play'den gelmediği için telefon
 - Her kişi için hayatı, çocukları, vefatı ve akrabaları
 - Zor kelimelerin kısa açıklamaları
 - Hanefî fıkhının hoca zinciri
-- İnternetsiz çalışır, kullanıcıdan bilgi istemez
+- Kullanıcıdan bilgi istemez
 
 ## Bilgilerin doğruluğu
 
